@@ -19,7 +19,7 @@ docs: write the setup and workflow guide
 
 La skill `create-issue` lo redacta y lo crea con `scripts/issue.sh`. La skill `refine-issue` completa las secciones que falten de un issue existente. Un issue que ya tiene las tres secciones no se refina.
 
-Los issues se crean solo con `scripts/issue.sh`, nunca con `gh issue create`, que usa GraphQL y el proxy lo bloquea. Ver [El proxy de GitHub](/configuracion/proxy-github/).
+Los issues se crean solo con `scripts/issue.sh`, nunca con `gh issue create`, que usa GraphQL y el proxy lo bloquea. Ver [El proxy de GitHub](/cloud/proxy-github/).
 
 :::tip
 Congelá el alcance: el alcance es el cuerpo del issue cuando arranca el loop. Lo que aparece a mitad de camino es un issue nuevo, no una ampliación del que está corriendo.

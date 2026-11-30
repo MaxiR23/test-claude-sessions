@@ -12,10 +12,10 @@ hero:
   tagline: Acá anoto cómo fui armando sesiones de Claude Code en la nube, siguiendo las reglas del repo.
   actions:
     - text: Empezar la guía
-      link: /configuracion/introduccion/
+      link: /cloud/introduccion/
       variant: primary
     - text: Ver el workflow
-      link: /workflow/introduccion/
+      link: /loop/introduccion/
       variant: secondary
       icon: right-arrow
 ---
@@ -26,8 +26,9 @@ import Starfield from '../../components/Starfield.astro';
 
 <GuideIndex
   chapters={[
-    { dir: 'configuracion', title: 'Configuración', description: 'Cómo preparar el entorno de nube, la identidad y las reglas del repo.' },
-    { dir: 'workflow', title: 'Workflow', description: 'El loop de agentes que lleva un issue de la idea al pull request.' },
+    { dir: 'loop', title: 'El loop', description: 'El loop de agentes que lleva un issue de la idea al pull request.' },
+    { dir: 'local', title: 'Local', description: 'Mi forma de trabajo principal: planificar primero y correr el loop en mi máquina.' },
+    { dir: 'cloud', title: 'Cloud', description: 'Sesiones en la nube, en etapa experimental: entorno, identidad y conexión con GitHub.' },
   ]}
 />
 

@@ -44,8 +44,19 @@ export default defineConfig({
 				Header: './src/components/Header.astro',
 			},
 			sidebar: [
-				group('sidebar.setup', 'configuracion'),
-				group('sidebar.workflow', 'workflow'),
+				group('sidebar.loop', 'loop'),
+				{
+					label: messages[defaultLang]['sidebar.waysOfWorking'],
+					translations: translated('sidebar.waysOfWorking'),
+					items: [
+						{ autogenerate: { directory: 'local' } },
+						{
+							...group('sidebar.cloud', 'cloud'),
+							collapsed: false,
+							badge: { text: translated('sidebar.badge.experimental'), variant: 'default' },
+						},
+					],
+				},
 			],
 			expressiveCode: {
 				styleOverrides: { codeForeground: 'var(--sl-color-text)' },

@@ -10,5 +10,13 @@
 				{ "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
 			]
 		}
+	],
+	"redirects": [
+		{ "source": "/workflow/pie-de-atribucion/", "destination": "/cloud/pie-de-atribucion/", "permanent": true },
+		{ "source": "/en/workflow/pie-de-atribucion/", "destination": "/en/cloud/pie-de-atribucion/", "permanent": true },
+		{ "source": "/workflow/:path(.*)", "destination": "/loop/:path", "permanent": true },
+		{ "source": "/en/workflow/:path(.*)", "destination": "/en/loop/:path", "permanent": true },
+		{ "source": "/configuracion/:path(.*)", "destination": "/cloud/:path", "permanent": true },
+		{ "source": "/en/configuracion/:path(.*)", "destination": "/en/cloud/:path", "permanent": true }
 	]
 }
