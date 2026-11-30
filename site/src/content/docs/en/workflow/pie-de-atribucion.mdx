@@ -2,37 +2,48 @@
 title: Remove the attribution footer
 sidebar:
   order: 6
-description: How to remove the footer the proxy adds to PR and issue bodies.
+description: What footer the proxy adds to issue and PR bodies, and how GitHub removes it.
 ---
 
 import { Steps } from '@astrojs/starlight/components';
 
-The GitHub proxy of the cloud session adds an attribution footer to PR and issue bodies, and adds it again when the body is edited with `gh` or `gh api`. That footer is not in the official documentation. After every `publish` and every issue `create`:
+The GitHub proxy of the cloud session adds an attribution footer to issue and PR bodies, on creation and on every write with `gh api`, both with the proxy credential and with a personal token. That footer is not in the official documentation and no setting turns it off: see [Attribution](/en/configuracion/atribucion/).
+
+:::note[Observation]
+On 30 November 2026, the session's built-in GitHub tools, the only way to remove the footer from the session, were retired with the message "The built-in GitHub MCP server has been retired for this organization".
+:::
+
+## How GitHub removes it
+
+The `.github/workflows/strip-footer.yml` workflow runs when an issue or a PR is opened or edited. It reads the body through the API, passes it through `scripts/strip-footer.sh` and writes it only if it changed. It uses the workflow's own token and always the script from the default branch, never the one from the PR branch. It does not cover comments.
+
+The script touches only the end of the body. It removes the footer line, a line that holds only the session link, the `---` separator above them and the blank lines around them, including footers stacked by repeated edits. A body without a footer comes out unchanged.
+
+The workflow's edit does not start another run: according to the GitHub documentation, events triggered by the `GITHUB_TOKEN` do not create new workflow runs, and `edited` is not among the exceptions.
+
+:::note[Observation]
+On 30 November 2026, on an issue and a PR of this repo, the footer went away by itself 10 to 20 seconds after the write, both on creation and on edit. The issue or PR shows as "edited" by the GitHub Actions bot.
+:::
+
+## What the agent does
+
+The agent never edits a body to remove the footer. After every issue `create`, every body write by `refine-issue` and every `publish`, it waits and rereads, as `docs/workflow.md`, section 7 says:
 
 <Steps>
 
-1. Read the body with the built-in GitHub tools.
-2. If it ends with the footer, remove the footer and its `---` separator, using only the built-in tools.
-3. Read it again with the built-in tools and confirm it is gone. For a PR, report the last 3 lines of the body.
-4. Do not change anything else in the body.
+1. Reread the body with `gh api` (REST) every 20 seconds, for up to 2 minutes.
+2. The body has no footer when `bash scripts/strip-footer.sh` returns it unchanged. Stop rereading at the first body that passes.
+3. If the footer is still there after 2 minutes, the loop does not stop: it continues, and the final report says so with the issue or PR number.
+4. For a PR, report the URL and the last 3 lines of the reread body.
 
 </Steps>
 
 :::caution
-Never edit the body with `gh` or `gh api` for this: the footer comes back.
+Do not edit the body to remove the footer: every write with `gh api` adds it again, and the workflow removes it.
 :::
-
-:::note[Observation]
-Saving the body without the footer through `gh api` made the footer come back.
-:::
-
-:::note[Observation]
-Saving the body without the footer with the session's built-in GitHub tools removed it, and it stayed removed when the PR was read again.
-:::
-
-The `attribution.pr` setting documents a different line. See [Attribution](/en/configuracion/atribucion/).
 
 ## Sources
 
 - [Settings reference](https://code.claude.com/docs/en/settings-reference)
 - [Configure cloud environments](https://code.claude.com/docs/en/cloud-environments)
+- [GITHUB_TOKEN](https://docs.github.com/en/actions/concepts/security/github_token)

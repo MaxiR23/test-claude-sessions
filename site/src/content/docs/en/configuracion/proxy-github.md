@@ -17,9 +17,9 @@ The `gh` CLI comes preinstalled in sessions and reads `GH_TOKEN` on its own, so 
 
 ## REST instead of GraphQL
 
-The proxy serves only a fixed set of GraphQL operations for pull request flows and rejects everything else with a 403 that names the REST alternative: `gh api repos/{owner}/{repo}/...`. The restriction applies to every request that goes through the proxy, with any credential, so a `GH_TOKEN` in the environment gets the same 403.
+The proxy rejects every request to GitHub's GraphQL endpoint with a 403 that names the REST alternative: `gh api repos/{owner}/{repo}/...`. The `gh` subcommands that use GraphQL, such as `gh pr` and `gh issue`, get the same 403. The restriction applies to every request that goes through the proxy, with any credential, so a `GH_TOKEN` in the environment gets the same 403.
 
-Several `gh` subcommands use GraphQL under the hood: `gh pr list`, `gh pr view` and `gh repo view`, among others. That is why `scripts/ship.sh`, `scripts/issue.sh` and `scripts/merge.sh` read over REST, and `scripts/ship.sh` only falls back to the REST API when `gh pr create` or `gh pr edit` fails.
+That is why `scripts/ship.sh`, `scripts/issue.sh` and `scripts/merge.sh` read over REST. To create or update the PR, `scripts/ship.sh` first tries `gh pr create` or `gh pr edit` and, when they fail, falls back to the REST API. Because the proxy rejects them with that 403, in a cloud session it always ends up on REST.
 
 :::tip
 To read an issue without GraphQL, use the REST form:
@@ -29,9 +29,13 @@ gh api repos/[USUARIO]/[REPO]/issues/[N]
 ```
 :::
 
+:::note[Observation]
+On 30 November 2026, the session's built-in GitHub tools were retired and only `gh api` against REST routes remains. The official documentation still describes them as available.
+:::
+
 ## Other proxy rules
 
-- **Push protection.** `git push` through the proxy works only against the session's current working branch. Cloning, fetching and operating on pull requests work normally.
+- **Push protection.** The proxy rejects branch deletions and pushes of anything other than a branch, such as a tag. It does not limit which branches a push can update: that is done with branch protection rules or rulesets on GitHub.
 - **Per-repo scope.** Requests to the GitHub API reach only the repos attached to the session. Any other repo gets a 403.
 
 :::note[Observation]

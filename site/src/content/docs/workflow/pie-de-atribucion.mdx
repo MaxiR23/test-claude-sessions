@@ -2,37 +2,48 @@
 title: Quitar el pie de atribución
 sidebar:
   order: 6
-description: Cómo sacar el pie que el proxy agrega a los cuerpos de PRs e issues.
+description: Qué pie agrega el proxy a los cuerpos de issues y PRs, y cómo lo quita GitHub.
 ---
 
 import { Steps } from '@astrojs/starlight/components';
 
-El proxy de GitHub de la sesión en la nube agrega un pie de atribución a los cuerpos de PRs e issues, y lo vuelve a agregar cuando el cuerpo se edita con `gh` o `gh api`. Ese pie no figura en la documentación oficial. Después de cada `publish` y de cada `create` de un issue:
+El proxy de GitHub de la sesión en la nube agrega un pie de atribución a los cuerpos de issues y PRs, al crearlos y en cada escritura con `gh api`, tanto con la credencial del proxy como con un token personal. Ese pie no figura en la documentación oficial y ningún ajuste lo desactiva: ver [Atribución](/configuracion/atribucion/).
+
+:::note[Observación]
+El 30 de noviembre de 2026, las herramientas de GitHub integradas de la sesión, la única forma de quitar el pie desde la sesión, fueron retiradas con el mensaje "The built-in GitHub MCP server has been retired for this organization".
+:::
+
+## Cómo lo quita GitHub
+
+El workflow `.github/workflows/strip-footer.yml` corre cuando se abre o se edita un issue o un PR. Lee el cuerpo por la API, lo pasa por `scripts/strip-footer.sh` y lo escribe solo si cambió. Usa el token propio del workflow y siempre el script de la rama por defecto, nunca el de la rama del PR. No cubre los comentarios.
+
+El script toca solo el final del cuerpo. Quita la línea del pie, una línea que tiene solo el link a la sesión, el separador `---` que está arriba y las líneas en blanco alrededor, incluidos los pies apilados por ediciones repetidas. Un cuerpo sin pie sale igual.
+
+La edición del workflow no dispara otra corrida: según la documentación de GitHub, los eventos que dispara el `GITHUB_TOKEN` no crean corridas nuevas de workflows, y `edited` no está entre las excepciones.
+
+:::note[Observación]
+El 30 de noviembre de 2026, en un issue y un PR de este repo, el pie desapareció solo entre 10 y 20 segundos después de la escritura, tanto al crear como al editar. El issue o el PR queda marcado como "edited" por el bot de GitHub Actions.
+:::
+
+## Qué hace el agente
+
+El agente nunca edita un cuerpo para quitar el pie. Después de cada `create` de un issue, de cada escritura del cuerpo por `refine-issue` y de cada `publish`, espera y relee, como indica `docs/workflow.md`, sección 7:
 
 <Steps>
 
-1. Leé el cuerpo con las herramientas de GitHub integradas.
-2. Si termina con el pie, quitá el pie y su separador `---`, solo con las herramientas integradas.
-3. Leelo de nuevo con las herramientas integradas y confirmá que ya no está. Para un PR, reportá las últimas 3 líneas del cuerpo.
-4. No cambies nada más del cuerpo.
+1. Releé el cuerpo con `gh api` (REST) cada 20 segundos, hasta 2 minutos.
+2. El cuerpo no tiene pie cuando `bash scripts/strip-footer.sh` lo devuelve sin cambios. Dejá de releer con el primer cuerpo que pasa.
+3. Si a los 2 minutos el pie sigue, el loop no se detiene: sigue, y el reporte final lo dice con el número del issue o del PR.
+4. Para un PR, reportá la URL y las últimas 3 líneas del cuerpo releído.
 
 </Steps>
 
 :::caution
-Nunca edites el cuerpo con `gh` ni con `gh api` para esto: el pie vuelve.
+No edites el cuerpo para quitar el pie: cada escritura con `gh api` lo vuelve a agregar y lo quita el workflow.
 :::
-
-:::note[Observación]
-Guardar el cuerpo sin el pie a través de `gh api` hizo volver el pie.
-:::
-
-:::note[Observación]
-Guardar el cuerpo sin el pie con las herramientas de GitHub integradas de la sesión lo quitó, y siguió quitado al releer el PR.
-:::
-
-El ajuste `attribution.pr` documenta otra línea distinta. Ver [Atribución](/configuracion/atribucion/).
 
 ## Fuentes
 
 - [Settings reference](https://code.claude.com/docs/en/settings-reference)
 - [Configure cloud environments](https://code.claude.com/docs/en/cloud-environments)
+- [GITHUB_TOKEN](https://docs.github.com/en/actions/concepts/security/github_token)
