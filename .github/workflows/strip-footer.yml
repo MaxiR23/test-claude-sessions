@@ -1,0 +1,47 @@
+name: strip-footer
+
+# Removes the attribution footer that some sessions append to issue and
+# pull request bodies. It runs on GitHub, so its edit does not go through
+# the connection that appends the footer.
+
+on:
+  issues:
+    types: [opened, edited]
+  pull_request:
+    types: [opened, edited]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: strip-footer-${{ github.event.issue.number || github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  strip:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      # Always the script from the default branch, never from the branch
+      # of the pull request.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - name: Remove the footer from the body
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.issue.number || github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$REPO/issues/$NUMBER" --jq '.body // ""' > before.md
+          bash scripts/strip-footer.sh < before.md > after.md
+          if cmp -s before.md after.md; then
+            echo "No footer on #$NUMBER."
+            exit 0
+          fi
+          gh api -X PATCH "repos/$REPO/issues/$NUMBER" -F body=@after.md --jq '.number' > /dev/null
+          echo "Removed the footer from #$NUMBER."
