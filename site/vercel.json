@@ -12,6 +12,8 @@
 		}
 	],
 	"redirects": [
+		{ "source": "/workflow/pie-de-atribucion", "destination": "/cloud/pie-de-atribucion/", "permanent": true },
+		{ "source": "/en/workflow/pie-de-atribucion", "destination": "/en/cloud/pie-de-atribucion/", "permanent": true },
 		{ "source": "/workflow/pie-de-atribucion/", "destination": "/cloud/pie-de-atribucion/", "permanent": true },
 		{ "source": "/en/workflow/pie-de-atribucion/", "destination": "/en/cloud/pie-de-atribucion/", "permanent": true },
 		{ "source": "/workflow/:path(.*)", "destination": "/loop/:path", "permanent": true },
