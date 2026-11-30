@@ -16,8 +16,8 @@ commit message from its title. This skill produces an issue that satisfies
 both from the start.
 
 **Mutation posture.** Writes `.claude/loop/issue-new-<slug>.md`. Runs
-`scripts/issue.sh create` once. Edits the created issue only to remove an
-attribution footer. Nothing else.
+`scripts/issue.sh create` once. Never edits the created issue: the
+`strip-footer` workflow removes the attribution footer. Nothing else.
 
 ## Draft
 
@@ -45,10 +45,10 @@ Run:
 
     scripts/issue.sh create <type> "<description>" .claude/loop/issue-new-<slug>.md
 
-Then follow the footer removal step for issues in `CLAUDE.md`: read the
-issue back with the built-in GitHub tools, remove a trailing attribution
-footer and its `---` separator with the built-in GitHub tools only, and
-read it back to confirm.
+Then wait and reread the issue as described in `docs/workflow.md`, section
+7: every 20 seconds, for up to 2 minutes, inside a loop, until
+`bash scripts/strip-footer.sh` returns the body unchanged. If the footer is
+still there after 2 minutes, continue and report it with the issue number.
 
 Report the number and URL. If the body has a BLOCKING open question, say
 so: the loop does not start on that issue until it is answered in the

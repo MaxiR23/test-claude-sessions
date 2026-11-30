@@ -12,14 +12,15 @@ cases.
   `create-issue` skill.
 - The session never merges a pull request, in any way: no `scripts/merge.sh`,
   no `gh pr merge`, no web UI, no other API call. The loop ends with the PR
-  published and the footer removed; a person reviews and merges it.
+  published and its body reread; a person reviews and merges it.
 - Never use GraphQL: it is blocked in cloud sessions. That rules out
   `gh issue create`, `gh issue edit`, `gh issue view`, `gh pr create` and
-  `gh pr edit` as direct calls. Read with `gh api` (REST) or the built-in
-  GitHub tools.
-- After every `publish` and every issue `create`, remove the attribution
-  footer with the built-in GitHub tools only, never `gh` or `gh api`, and
-  read it back to confirm. See `docs/workflow.md`.
+  `gh pr edit` as direct calls. Every GitHub read and write goes through
+  `gh api` (REST).
+- Never edit a body to remove the attribution footer: the `strip-footer`
+  workflow removes it on GitHub. After every issue `create`, every body
+  write by `refine-issue` and every `publish`, wait for it and reread the
+  body as described in `docs/workflow.md`, section 7.
 - Read `docs/design.md` before any change to `site/`, and follow it.
 - Never print, log or echo the value of any environment variable.
 - Never write a secret, token, email or attribution to an AI tool in code,
@@ -40,7 +41,7 @@ and do not implement.
     review-changes                (agent, full path)
     verify-findings               (agent, only on BLOCKING or IMPORTANT)
     implement-issue, fix mode     (agent, only if verify confirmed fixes)
-    ship                          (skill: prepare, publish, footer removal; ends here)
+    ship                          (skill: prepare, publish, footer wait and reread; ends here)
 
 There is no owner approval at any stage; the person reviews the PR after
 the loop. The only stop is a BLOCKING open question in the issue: write it

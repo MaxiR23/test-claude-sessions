@@ -10,7 +10,7 @@
 #     6. Require the label <type> to exist in the repository.
 #     7. Create the issue through the REST API with the label and the assignee.
 #     8. Print the issue number, title, labels, assignees and URL.
-#     9. Print a reminder that the footer removal step from CLAUDE.md is required.
+#     9. Print a reminder to wait and reread the body (docs/workflow.md, section 7).
 
 set -euo pipefail
 
@@ -94,7 +94,7 @@ cmd_create() {
 
   # 9. Footer reminder.
   printf '\n'
-  info "required: remove the issue footer as described in the CLAUDE.md Issues section"
+  info "required: wait and reread the issue body as described in docs/workflow.md, section 7"
 }
 
 main() {
