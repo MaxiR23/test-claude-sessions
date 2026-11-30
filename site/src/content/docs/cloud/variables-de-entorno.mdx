@@ -57,11 +57,11 @@ GIT_COMMITTER_NAME=[TU NOMBRE]
 GIT_COMMITTER_EMAIL=[ID]+[USUARIO]@users.noreply.github.com
 ```
 
-La firma de commits está desactivada en el entorno mediante variables `GIT_CONFIG_*`, y `scripts/ship.sh` se niega a commitear con la identidad noreply de Anthropic. Más detalle en [Rama, commit y publicación](/workflow/publicacion/).
+La firma de commits está desactivada en el entorno mediante variables `GIT_CONFIG_*`, y `scripts/ship.sh` se niega a commitear con la identidad noreply de Anthropic. Más detalle en [Rama, commit y publicación](/loop/publicacion/).
 
 ## `GH_TOKEN` no se recomienda
 
-Una versión anterior de esta guía recomendaba fijar un `GH_TOKEN` personal en el entorno para que las acciones en GitHub se atribuyeran a su dueño. Esa recomendación se retiró. El acceso a GitHub se arma con la conexión de la cuenta: ver [Conexión con GitHub](/configuracion/conexion-github/).
+Una versión anterior de esta guía recomendaba fijar un `GH_TOKEN` personal en el entorno para que las acciones en GitHub se atribuyeran a su dueño. Esa recomendación se retiró. El acceso a GitHub se arma con la conexión de la cuenta: ver [Conexión con GitHub](/cloud/conexion-github/).
 
 :::note[Observación]
 Con un `GH_TOKEN` personal en el entorno, los eventos de etiquetas siguieron mostrando "with Claude" y el pie de atribución se siguió agregando a los cuerpos de los PRs y de los issues (probado de nuevo el 30 de noviembre de 2026). Fijarlo no cambió la atribución.

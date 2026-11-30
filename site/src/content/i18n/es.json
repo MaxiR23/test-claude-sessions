@@ -1,7 +1,9 @@
 {
 	"site.title": "Bitácora agéntica",
-	"sidebar.setup": "Configuración",
-	"sidebar.workflow": "Workflow",
+	"sidebar.loop": "El loop",
+	"sidebar.waysOfWorking": "Formas de trabajo",
+	"sidebar.cloud": "Cloud",
+	"sidebar.badge.experimental": "Experimental",
 	"footer.backToTop": "Volver arriba",
 	"loopFlow.label": "Flujo del loop",
 	"loopFlow.tag.skill": "skill",

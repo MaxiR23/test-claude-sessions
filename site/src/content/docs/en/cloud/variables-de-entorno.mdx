@@ -57,11 +57,11 @@ GIT_COMMITTER_NAME=[TU NOMBRE]
 GIT_COMMITTER_EMAIL=[ID]+[USUARIO]@users.noreply.github.com
 ```
 
-Commit signing is turned off in the environment through `GIT_CONFIG_*` variables, and `scripts/ship.sh` refuses to commit with Anthropic's noreply identity. More detail in [Branch, commit and publishing](/en/workflow/publicacion/).
+Commit signing is turned off in the environment through `GIT_CONFIG_*` variables, and `scripts/ship.sh` refuses to commit with Anthropic's noreply identity. More detail in [Branch, commit and publishing](/en/loop/publicacion/).
 
 ## `GH_TOKEN` is not recommended
 
-An earlier version of this guide recommended setting a personal `GH_TOKEN` in the environment so that GitHub actions were attributed to its owner. That recommendation was withdrawn. GitHub access is built with the account connection: see [Connecting to GitHub](/en/configuracion/conexion-github/).
+An earlier version of this guide recommended setting a personal `GH_TOKEN` in the environment so that GitHub actions were attributed to its owner. That recommendation was withdrawn. GitHub access is built with the account connection: see [Connecting to GitHub](/en/cloud/conexion-github/).
 
 :::note[Observation]
 With a personal `GH_TOKEN` in the environment, label events still showed "with Claude" and the attribution footer kept being added to PR and issue bodies (tested again on 30 November 2026). Setting it did not change the attribution.
