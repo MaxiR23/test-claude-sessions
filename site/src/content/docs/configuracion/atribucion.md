@@ -3,6 +3,7 @@ title: Atribución
 sidebar:
   order: 5
 description: Cómo se oculta la atribución que Claude Code agrega a commits y pull requests.
+lastUpdated: 2026-11-30
 ---
 
 Por defecto Claude Code agrega atribución a los commits y pull requests que crea. El ajuste `attribution` la personaliza o la oculta. Puede vivir en cualquier archivo de settings. Este repo lo fija en `.claude/settings.json`, porque una sesión en la nube lee solo lo que hay en el clon, y la documentación oficial indica que para cambiar un ajuste de una sesión con un solo repo se commitea la clave en el `.claude/settings.json` de ese repo.

@@ -3,6 +3,7 @@ title: Issues
 sidebar:
   order: 2
 description: How to write an issue so the loop can work on it.
+lastUpdated: 2026-11-30
 ---
 
 Every change starts in an issue.

@@ -3,6 +3,7 @@ title: Merge
 sidebar:
   order: 7
 description: Cómo se mergea el PR después de revisarlo.
+lastUpdated: 2026-11-30
 ---
 
 El loop termina con el PR abierto y listo para revisar. Una persona lo revisa y, si está bien, lo mergea.

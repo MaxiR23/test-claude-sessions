@@ -3,6 +3,7 @@ title: Conexión con GitHub
 sidebar:
   order: 3
 description: Los dos métodos para conectar una cuenta de Claude con GitHub y qué cambia en cada uno.
+lastUpdated: 2026-11-30
 ---
 
 Las sesiones en la nube necesitan GitHub para clonar repos y pushear ramas. Hay dos formas documentadas de conectar la cuenta de Claude.

@@ -3,6 +3,7 @@ title: Issues
 sidebar:
   order: 2
 description: Cómo se escribe un issue para que el loop pueda trabajar sobre él.
+lastUpdated: 2026-11-30
 ---
 
 Todo cambio empieza en un issue.

@@ -3,6 +3,7 @@ title: Review
 sidebar:
   order: 4
 description: How the short or full path is chosen, and what the review looks like.
+lastUpdated: 2026-11-30
 ---
 
 `scripts/loop-path.sh` prints `short` or `full` depending on the changed files.

@@ -3,6 +3,7 @@ title: Recuperación
 sidebar:
   order: 8
 description: Qué hacer cuando una etapa del loop falla.
+lastUpdated: 2026-11-30
 ---
 
 | Qué falló | Qué hacer |

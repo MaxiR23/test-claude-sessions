@@ -3,6 +3,7 @@ title: Attribution
 sidebar:
   order: 5
 description: How to hide the attribution that Claude Code adds to commits and pull requests.
+lastUpdated: 2026-11-30
 ---
 
 By default Claude Code adds attribution to the commits and pull requests it creates. The `attribution` setting customizes or hides it. It can live in any settings file. This repo sets it in `.claude/settings.json`, because a cloud session reads only what is in the clone, and the official documentation says that to change a setting for a single-repo session you commit the key in that repo's `.claude/settings.json`.

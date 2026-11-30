@@ -3,6 +3,7 @@ title: Revisión
 sidebar:
   order: 4
 description: Cómo se elige entre camino corto y completo, y cómo es la revisión.
+lastUpdated: 2026-11-30
 ---
 
 `scripts/loop-path.sh` imprime `short` o `full` según los archivos cambiados.
