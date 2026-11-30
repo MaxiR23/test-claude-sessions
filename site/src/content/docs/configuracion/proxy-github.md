@@ -17,9 +17,9 @@ El CLI `gh` viene preinstalado en las sesiones y lee `GH_TOKEN` solo, así que n
 
 ## REST en lugar de GraphQL
 
-El proxy atiende solo un conjunto fijo de operaciones GraphQL para flujos de pull requests y rechaza todo lo demás con un 403 que nombra la alternativa REST: `gh api repos/{owner}/{repo}/...`. La restricción vale para todos los pedidos que pasan por el proxy, con cualquier credencial, así que un `GH_TOKEN` en el entorno recibe el mismo 403.
+El proxy rechaza todos los pedidos al endpoint GraphQL de GitHub con un 403 que nombra la alternativa REST: `gh api repos/{owner}/{repo}/...`. Los subcomandos de `gh` que usan GraphQL, como `gh pr` y `gh issue`, reciben el mismo 403. La restricción vale para todos los pedidos que pasan por el proxy, con cualquier credencial, así que un `GH_TOKEN` en el entorno recibe el mismo 403.
 
-Varios subcomandos de `gh` usan GraphQL por debajo: `gh pr list`, `gh pr view` y `gh repo view`, entre otros. Por eso `scripts/ship.sh`, `scripts/issue.sh` y `scripts/merge.sh` leen por REST, y `scripts/ship.sh` solo recurre a la API REST cuando falla `gh pr create` o `gh pr edit`.
+Por eso `scripts/ship.sh`, `scripts/issue.sh` y `scripts/merge.sh` leen por REST. Para crear o actualizar el PR, `scripts/ship.sh` intenta primero `gh pr create` o `gh pr edit` y, cuando fallan, recurre a la API REST. Como el proxy los rechaza con ese 403, en una sesión en la nube siempre termina por REST.
 
 :::tip
 Para leer un issue sin GraphQL, usá la forma REST:
@@ -29,9 +29,13 @@ gh api repos/[USUARIO]/[REPO]/issues/[N]
 ```
 :::
 
+:::note[Observación]
+El 30 de noviembre de 2026, las herramientas de GitHub integradas de la sesión fueron retiradas y solo queda `gh api` contra rutas REST. La documentación oficial todavía las describe como disponibles.
+:::
+
 ## Otras reglas del proxy
 
-- **Protección de push.** `git push` a través del proxy funciona solo contra la rama de trabajo actual de la sesión. Clonar, hacer fetch y operar sobre pull requests funciona normal.
+- **Protección de push.** El proxy rechaza borrar ramas y pushear algo que no sea una rama, como un tag. No limita qué ramas puede actualizar un push: eso se hace con reglas de protección de ramas o rulesets en GitHub.
 - **Alcance por repo.** Los pedidos a la API de GitHub llegan solo a los repos adjuntos a la sesión. Cualquier otro repo recibe un 403.
 
 :::note[Observación]
