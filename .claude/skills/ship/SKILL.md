@@ -2,8 +2,8 @@
 name: ship
 description: >-
   Takes a finished issue of this repo to its pull request: commits by
-  explicit path through scripts/ship.sh, writes the PR body, publishes, removes
-  the attribution footer and stops at a PR ready to review. Use when the
+  explicit path through scripts/ship.sh, writes the PR body, publishes, waits
+  for the attribution footer to go and stops at a PR ready to review. Use when the
   loop reaches its last step,
   or when asked to "ship issue #N", "prepare the PR" or "publish the PR".
 ---
@@ -16,7 +16,8 @@ change, and the PR body.
 
 **Mutation posture.** Prepare commits on a `type/short-description`
 branch and writes to `.claude/loop/`. Publish pushes and opens or updates
-one PR, then removes the attribution footer. It never merges: a person
+one PR, then waits for the `strip-footer` workflow to remove the attribution
+footer. It never edits the body for that. It never merges: a person
 reviews and merges.
 
 ## Prepare
@@ -45,10 +46,12 @@ reviews and merges.
 ## Publish
 
 Run `scripts/ship.sh publish <N>` right after prepare, without waiting for
-approval. Then follow the footer removal step in `CLAUDE.md` with the
-built-in GitHub tools only, and read the PR back to confirm.
+approval. Then wait and reread the PR body as described in `docs/workflow.md`,
+section 7: every 20 seconds, for up to 2 minutes, inside a loop, until
+`bash scripts/strip-footer.sh` returns the body unchanged. If the footer is
+still there after 2 minutes, continue and report it with the PR number.
 
-Report the PR URL and the last 3 lines of the body, then stop. The loop ends
+Report the PR URL and the last 3 lines of the reread body, then stop. The loop ends
 at a PR ready to review; a person reviews and merges it.
 
 ## Critical gotchas

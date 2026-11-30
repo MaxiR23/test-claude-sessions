@@ -30,7 +30,7 @@
 #     9. Create mode: create the PR with base, title, label, assignee and body.
 #    10. Update mode: edit the PR title and body.
 #    11. Print the PR number, title, labels, draft state, base and URL.
-#    12. Print a reminder that the footer removal step from CLAUDE.md is required.
+#    12. Print a reminder to wait and reread the body (docs/workflow.md, section 7).
 
 set -euo pipefail
 
@@ -456,7 +456,7 @@ cmd_publish() {
 
   # 12. Footer reminder.
   printf '\n'
-  info "required: remove the PR footer as described in docs/workflow.md, section 7"
+  info "required: wait and reread the PR body as described in docs/workflow.md, section 7"
 }
 
 main() {

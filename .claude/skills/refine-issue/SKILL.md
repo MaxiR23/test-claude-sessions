@@ -17,12 +17,12 @@ fills what is missing and writes the body back, so the loop starts on a
 complete, frozen body.
 
 **Mutation posture.** Writes `.claude/loop/issue-<N>.md`. Edits the issue
-body once, with the built-in GitHub tools. Never comments, labels, closes
+body once, with `gh api` (REST). Never comments, labels, closes
 or reassigns.
 
 ## When not to run
 
-Read the issue with the built-in GitHub tools or
+Read the issue with
 `gh api repos/{owner}/{repo}/issues/<N>` (REST only). If the body has the
 three sections and each has content, stop and say it needs no refinement.
 
@@ -44,11 +44,14 @@ three sections and each has content, stop and say it needs no refinement.
 
 ## Edit
 
-Write the body from `.claude/loop/issue-<N>.md` to the issue with the
-built-in GitHub tools only, never `gh` or `gh api` (through the proxy they
-add an attribution footer). Read it back with the same tools and confirm
-the three sections are there and no footer was added; if one was, remove
-it with the same tools.
+Write the body from `.claude/loop/issue-<N>.md` to the issue with
+`gh api` (REST). The write adds an attribution footer, and the
+`strip-footer` workflow removes it: never edit the body to remove it. Then
+wait and reread as described in `docs/workflow.md`, section 7: every 20
+seconds, for up to 2 minutes, inside a loop, until
+`bash scripts/strip-footer.sh` returns the body unchanged. Confirm the
+three sections are there. If the footer is still there after 2 minutes,
+continue and report it with the issue number.
 
 If BLOCKING questions remain, say so and stop the loop on this issue:
 plan-issue refuses to start until they are answered in the issue.

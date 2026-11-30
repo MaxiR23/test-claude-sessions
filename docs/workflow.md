@@ -76,23 +76,29 @@ ends at a pull request ready to review. A person reviews and merges it.
   body: the reasoning goes in the PR.
 - These branch commits never reach `main`; only the squash does.
 
-## 7. Remove the attribution footer
+## 7. Wait for the attribution footer to go
 
-The cloud session's GitHub proxy appends an attribution footer to PR and
-issue bodies, and re-adds it when the body is edited through `gh` or
-`gh api`. After every `publish` and every issue `create`:
+The cloud session appends an attribution footer to any body written with
+`gh api`. The `strip-footer` workflow (`.github/workflows/strip-footer.yml`,
+`scripts/strip-footer.sh`) removes it on GitHub when an issue or pull
+request is opened or edited. The agent never edits a body to remove it.
+After every issue `create`, every body write by `refine-issue` and every
+`publish`:
 
-1. Read the body with the built-in GitHub tools.
-2. If it ends with the footer, remove the footer and its `---` separator
-   with the built-in GitHub tools only.
-3. Read it back with the built-in GitHub tools and confirm it is gone.
-   For a PR, report the last 3 lines of the body.
-4. Change nothing else in the body.
+1. Reread the body with `gh api` (REST), every 20 seconds, for up to 2
+   minutes. The wait goes inside a loop: a standalone `sleep` is blocked in
+   cloud sessions.
+2. A body has no footer when `bash scripts/strip-footer.sh` returns it
+   unchanged (the file is not executable, so run it through `bash`). Stop
+   rereading at the first body that passes.
+3. If the footer is still there after 2 minutes, the loop does not stop: it
+   continues and the final report says so, with the issue or PR number.
+4. For a PR, report the URL and the last 3 lines of the reread body.
 
 ## 8. Merge (the person's step)
 
-- The loop ends after `publish` and the footer removal step, with the PR URL
-  and the last 3 lines of its body reported. The session never merges a pull
+- The loop ends after `publish` and the footer reread of section 7, with the
+  PR URL and the last 3 lines of its body reported. The session never merges a pull
   request in any way.
 - A person reviews the PR and merges it. `scripts/merge.sh <pr>` is a tool
   that person may run.
@@ -134,8 +140,8 @@ judgment.
 
 ## Cloud session notes
 
-- GraphQL is blocked by the session's GitHub proxy: use `gh api` (REST) or
-  the built-in GitHub tools. `scripts/ship.sh`, `scripts/issue.sh` and
+- GraphQL is blocked by the session's GitHub proxy: use `gh api` (REST).
+  `scripts/ship.sh`, `scripts/issue.sh` and
   `scripts/merge.sh` already do.
 - Git identity comes from the cloud environment variables
   (`GIT_AUTHOR_*`, `GIT_COMMITTER_*`), and commit signing is disabled there
