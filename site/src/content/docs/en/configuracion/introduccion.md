@@ -3,6 +3,7 @@ title: Introduction
 sidebar:
   order: 1
 description: What to prepare so a Claude Code cloud session works well in this repo.
+lastUpdated: 2026-11-30
 ---
 
 A cloud session starts from a clean clone of the repo on a virtual machine managed by Anthropic. There is no personal git configuration, no local variables, and no `gh` session of yours. Everything the session needs has to come from the cloud environment or from files committed to the repo.

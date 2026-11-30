@@ -259,6 +259,24 @@ Starlight asides. `:::tip` (warm accent tone) for advice that saves time;
 `:::caution` (red tone) for things that break or lose work; `:::note` for
 neutral context. `:::danger` keeps Starlight's default.
 
+### Last updated date
+
+Starlight's built-in date at the foot of every guide page, above the
+previous and next page links: "Última actualización: 30 nov 2026" in
+Spanish and "Last updated: Nov 30, 2026" in English, with Starlight's
+strings and styles.
+
+- The date is manual, per page: the `lastUpdated` frontmatter field, an
+  unquoted `YYYY-MM-DD` date. The global `lastUpdated` option in
+  `site/astro.config.mjs` stays off and the git date is not used: the
+  deploy clones the repository with partial history, so the git date
+  would be wrong.
+- The home pages (`index.mdx` in each locale) have no date.
+- A change that modifies the content of a page sets that page's date, in
+  Spanish and English, to the day of the change. A change that only fixes
+  formatting or typos does not change it.
+- A new page is created with its date.
+
 ### Loop flow
 
 `site/src/components/LoopFlow.astro`, imported in an `.mdx` page and

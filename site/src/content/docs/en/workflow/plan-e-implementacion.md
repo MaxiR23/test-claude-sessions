@@ -3,6 +3,7 @@ title: Plan and implementation
 sidebar:
   order: 3
 description: When there is a plan, how it is implemented and what the gate is.
+lastUpdated: 2026-11-30
 ---
 
 ## When there is a plan

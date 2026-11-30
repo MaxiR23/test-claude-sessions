@@ -3,6 +3,7 @@ title: Plan e implementación
 sidebar:
   order: 3
 description: Cuándo hay plan, cómo se implementa y qué es el gate.
+lastUpdated: 2026-11-30
 ---
 
 ## Cuándo hay plan

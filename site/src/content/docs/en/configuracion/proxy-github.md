@@ -3,6 +3,7 @@ title: The GitHub proxy
 sidebar:
   order: 4
 description: How GitHub operations go through the cloud session proxy and what limits it has.
+lastUpdated: 2026-11-30
 ---
 
 In Anthropic-hosted environments, all GitHub operations go through a dedicated proxy that keeps the real credentials outside the VM. It applies regardless of the environment's network access level.

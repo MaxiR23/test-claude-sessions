@@ -3,6 +3,7 @@ title: Recovery
 sidebar:
   order: 8
 description: What to do when a loop stage fails.
+lastUpdated: 2026-11-30
 ---
 
 | What failed | What to do |

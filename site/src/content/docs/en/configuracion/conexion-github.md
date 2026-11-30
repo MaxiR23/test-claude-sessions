@@ -3,6 +3,7 @@ title: Connecting to GitHub
 sidebar:
   order: 3
 description: The two methods to connect a Claude account to GitHub and what changes in each one.
+lastUpdated: 2026-11-30
 ---
 
 Cloud sessions need GitHub to clone repos and push branches. There are two documented ways to connect the Claude account.

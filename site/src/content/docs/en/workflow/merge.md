@@ -3,6 +3,7 @@ title: Merge
 sidebar:
   order: 7
 description: How the PR is merged after review.
+lastUpdated: 2026-11-30
 ---
 
 The loop ends with the PR open and ready for review. A person reviews it and, if it is fine, merges it.
