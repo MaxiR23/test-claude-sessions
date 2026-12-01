@@ -148,7 +148,7 @@ The `attribution` setting can be placed in any of these files. For this repo it 
 ## 5. Setup steps done so far
 
 1. **Connected the GitHub account at claude.ai/code.** This is a one-time step. After signing in with a claude.ai account, claude.ai/code prompts you to connect GitHub and sends you to GitHub's authorization page.
-2. **Created this private repo with a README.** Cloud sessions work with existing GitHub repositories. To start a new project, create an empty repository on GitHub first.
+2. **Created this repo with a README. It was private at first and is public now.** Cloud sessions work with existing GitHub repositories. To start a new project, create an empty repository on GitHub first.
 3. **Installed the Claude GitHub App on this repo only.** With the GitHub connection, a session can clone any public repository, but can work in a private repository only when the Claude GitHub App is installed on it. Installing it also enables Auto-fix, which lets Claude respond to CI failures and review comments on pull requests.
 4. **Kept the Default cloud environment with Trusted network access.** A cloud environment is the saved configuration that controls network access, environment variables, and setup scripts. On Pro and Max plans, onboarding creates the **Default** environment automatically. It uses **Trusted** network access and defines no environment variables or setup script. The four access levels are:
 
