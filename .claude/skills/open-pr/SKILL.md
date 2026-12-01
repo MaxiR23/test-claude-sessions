@@ -1,16 +1,16 @@
 ---
-name: ship
+name: open-pr
 description: >-
   Takes a finished issue of this repo to its pull request: commits by
-  explicit path through scripts/ship.sh, writes the PR body, publishes, waits
+  explicit path through scripts/open-pr.sh, writes the PR body, publishes, waits
   for the attribution footer to go and stops at a PR ready to review. Use when the
   loop reaches its last step,
-  or when asked to "ship issue #N", "prepare the PR" or "publish the PR".
+  or when asked to "open the PR for issue #N", "prepare the PR" or "publish the PR".
 ---
 
-# Ship
+# Open PR
 
-`scripts/ship.sh` does everything mechanical (branch, commit, push, PR).
+`scripts/open-pr.sh` does everything mechanical (branch, commit, push, PR).
 This skill does the two parts that need judgment: which files belong to the
 change, and the PR body.
 
@@ -30,7 +30,7 @@ reviews and merges.
 2. List the files of the change with `git status --short`. Keep only those
    the plan, the fix list or the issue justify. A file none of them
    mentions: stop and name it.
-3. Run `scripts/ship.sh prepare <N> <path> <path> ...`. If it fails, show
+3. Run `scripts/open-pr.sh prepare <N> <path> <path> ...`. If it fails, show
    its error and stop.
 4. Write `.claude/loop/pr-<N>.body.md`:
    - First line exactly `Closes #<N>`.
@@ -45,7 +45,7 @@ reviews and merges.
 
 ## Publish
 
-Run `scripts/ship.sh publish <N>` right after prepare, without waiting for
+Run `scripts/open-pr.sh publish <N>` right after prepare, without waiting for
 approval. Then wait and reread the PR body as described in `docs/workflow.md`,
 section 7: every 20 seconds, for up to 2 minutes, inside a loop, until
 `bash scripts/strip-footer.sh` returns the body unchanged. If the footer is

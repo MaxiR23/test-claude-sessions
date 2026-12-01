@@ -20,7 +20,7 @@ Review the PR before merging. The loop leaves it ready; the merge is always deci
 
 ## Why the rules are enforced with code
 
-`CLAUDE.md` sets the rules for branches, commits and pull requests, and every session loads it. But instructions are advice: a session can misread them, forget them after a long conversation, or follow an environment instruction that contradicts them, such as the branch name it is told to push to. A script cannot be talked into skipping a check. `scripts/ship.sh` and `scripts/issue.sh` turn each rule into a test that either passes or stops the run with a message. This way, a session that follows `CLAUDE.md` and one that does not end up with the same branch, the same commit message and the same PR shape.
+`CLAUDE.md` sets the rules for branches, commits and pull requests, and every session loads it. But instructions are advice: a session can misread them, forget them after a long conversation, or follow an environment instruction that contradicts them, such as the branch name it is told to push to. A script cannot be talked into skipping a check. `scripts/open-pr.sh` and `scripts/issue.sh` turn each rule into a test that either passes or stops the run with a message. This way, a session that follows `CLAUDE.md` and one that does not end up with the same branch, the same commit message and the same PR shape.
 
 ## Sources
 

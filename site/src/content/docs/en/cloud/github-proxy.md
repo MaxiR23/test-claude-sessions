@@ -24,7 +24,7 @@ The official documentation suggests asking the session to run `echo $GH_TOKEN` t
 
 The proxy rejects every request to GitHub's GraphQL endpoint with a 403 that names the REST alternative: `gh api repos/{owner}/{repo}/...`. The `gh` subcommands that use GraphQL, such as `gh pr` and `gh issue`, get the same 403. The restriction applies to every request that goes through the proxy, with any credential, so a `GH_TOKEN` in the environment gets the same 403.
 
-That is why `scripts/ship.sh`, `scripts/issue.sh` and `scripts/merge.sh` read over REST. To create or update the PR, `scripts/ship.sh` first tries `gh pr create` or `gh pr edit` and, when they fail, falls back to the REST API. Because the proxy rejects them with that 403, in a cloud session it always ends up on REST.
+That is why `scripts/open-pr.sh`, `scripts/issue.sh` and `scripts/merge.sh` read over REST. To create or update the PR, `scripts/open-pr.sh` first tries `gh pr create` or `gh pr edit` and, when they fail, falls back to the REST API. Because the proxy rejects them with that 403, in a cloud session it always ends up on REST.
 
 :::tip
 To read an issue without GraphQL, use the REST form:
@@ -44,7 +44,7 @@ On 30 November 2026, the session's built-in GitHub tools were retired and only `
 - **Per-repo scope.** Requests to the GitHub API reach only the repos attached to the session. Any other repo gets a 403.
 
 :::note[Observation]
-The session is told to push to a `claude/...` branch, but `scripts/ship.sh` pushes the `type/short-description` branch it created. The push worked anyway.
+The session is told to push to a `claude/...` branch, but `scripts/open-pr.sh` pushes the `type/short-description` branch it created. The push worked anyway.
 :::
 
 :::note[Observation]

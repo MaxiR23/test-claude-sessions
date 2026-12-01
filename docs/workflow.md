@@ -10,7 +10,7 @@ ends at a pull request ready to review. A person reviews and merges it.
   period. `scripts/issue.sh` builds it from the type and the description.
 - Allowed types: `feat`, `fix`, `docs`, `chore`, `refactor`, `test`,
   `style`, `perf`, `ci`, `build`.
-- Exactly one label, equal to the type. `scripts/ship.sh` takes the branch
+- Exactly one label, equal to the type. `scripts/open-pr.sh` takes the branch
   type from the label and the commit message from the title.
 - Body: `## Scope`, `## Out of scope`, `## Acceptance criteria` (as
   checkboxes), and `## Open questions` only if there are any, each tagged
@@ -25,7 +25,7 @@ ends at a pull request ready to review. A person reviews and merges it.
 
 ## 2. Branch
 
-- Do not create it by hand. `scripts/ship.sh prepare` creates it from an
+- Do not create it by hand. `scripts/open-pr.sh prepare` creates it from an
   up-to-date `main`.
 - Naming: `type/short-description`, lowercase, hyphens, built from the
   first words of the issue title.
@@ -55,7 +55,7 @@ ends at a pull request ready to review. A person reviews and merges it.
 
 - `scripts/loop-path.sh` prints `short` or `full` from the changed files
   (see "Short path").
-- Short: goes straight to `ship`.
+- Short: goes straight to `open-pr`.
 - Full: `review-changes` once, over the diff against `origin/main` plus
   what is uncommitted. Then `verify-findings`, only if the review reports
   BLOCKING or IMPORTANT findings.
@@ -66,11 +66,11 @@ ends at a pull request ready to review. A person reviews and merges it.
 
 ## 6. Commit and publish
 
-- Through the `ship` skill. It names the files of the change and runs
-  `scripts/ship.sh prepare <N> <paths>`, which creates the branch, refuses
+- Through the `open-pr` skill. It names the files of the change and runs
+  `scripts/open-pr.sh prepare <N> <paths>`, which creates the branch, refuses
   forbidden paths and identities, and commits.
 - The skill writes `.claude/loop/pr-<N>.body.md` and runs
-  `scripts/ship.sh publish <N>` right away, which pushes and opens or
+  `scripts/open-pr.sh publish <N>` right away, which pushes and opens or
   updates the PR, with its label and the owner as assignee.
 - Commits follow Conventional Commits, in English, imperative mood. No
   body: the reasoning goes in the PR.
@@ -117,10 +117,10 @@ After every issue `create`, every body write by `refine-issue` and every
   writes an addendum from the failing output and `implement-issue`
   implements it. If that run also fails three times, or the failure was in
   issue mode or fix mode, stop and report to the owner with the output.
-- A `scripts/ship.sh prepare` failure: fix what it reports through
+- A `scripts/open-pr.sh prepare` failure: fix what it reports through
   `implement-issue` in fix mode if it is about the change, or follow the
   script's own message, then `prepare` again.
-- A `scripts/ship.sh publish` failure before the push: follow the
+- A `scripts/open-pr.sh publish` failure before the push: follow the
   script's message and `prepare` again. A failure after the push and
   before the PR exists ("branch is pushed but has no open PR") is retried
   with `publish`, never `prepare`.
@@ -135,14 +135,14 @@ After every issue `create`, every body write by `refine-issue` and every
 else is `full`. There is no partial path: the script decides, not
 judgment.
 
-    implement-issue -> scripts/loop-path.sh -> ship
+    implement-issue -> scripts/loop-path.sh -> open-pr
 
 ## Cloud session notes
 
 - GraphQL is blocked by the session's GitHub proxy: use `gh api` (REST).
-  `scripts/ship.sh`, `scripts/issue.sh` and
+  `scripts/open-pr.sh`, `scripts/issue.sh` and
   `scripts/merge.sh` already do.
 - Git identity comes from the cloud environment variables
   (`GIT_AUTHOR_*`, `GIT_COMMITTER_*`), and commit signing is disabled there
-  (`GIT_CONFIG_*`). `scripts/ship.sh` refuses to commit as the AI identity.
+  (`GIT_CONFIG_*`). `scripts/open-pr.sh` refuses to commit as the AI identity.
 - Never print, log or echo the value of any environment variable.

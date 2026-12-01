@@ -311,7 +311,7 @@ the accent color at reduced opacity.
 Each stage is a native `<details>` box whose header is its `<summary>`:
 the name in mono, an optional note in the muted body font, and at top
 right a mono chip with the type (`skill`, `agente`/`agent`, `script`) and a
-chevron. `ship` shows its `prepare › publish` chips inside the summary,
+chevron. `open-pr` shows its `prepare › publish` chips inside the summary,
 always visible. Chips have `--radius-full` corners. Every stage starts
 closed in the HTML, with or without JavaScript. On hover a stage's
 border turns `--color-accent-border`. The open stage gets the accent

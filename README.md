@@ -6,7 +6,7 @@ Source code of [Bitácora agéntica](https://bitacora-agentica.vercel.app), a st
 
 - `site/`: the wiki, built with Astro and Starlight.
 - `docs/`: the workflow, the design rules and notes on cloud sessions.
-- `scripts/`: the scripts that create issues, ship branches and pull requests, and check the rules.
+- `scripts/`: the scripts that create issues, push branches and open pull requests, and check the rules.
 - `.claude/`: the agents, skills and settings of the loop.
 
 ## Rules for this repo

@@ -58,7 +58,7 @@ plan-issue refuses to start until they are answered in the issue.
 
 ## Critical gotchas
 
-1. Never touch the title or the labels: `scripts/ship.sh` reads them.
+1. Never touch the title or the labels: `scripts/open-pr.sh` reads them.
 2. Never edit any other issue.
 3. Never widen a scope the issue already states: a missing section is
    filled, an existing one is kept as written.

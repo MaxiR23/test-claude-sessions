@@ -7,7 +7,7 @@ cases.
 ## Hard rules
 
 - Never commit, push, create branches or open pull requests by hand. Only
-  `scripts/ship.sh`, through the `ship` skill.
+  `scripts/open-pr.sh`, through the `open-pr` skill.
 - Never create issues by hand. Only `scripts/issue.sh`, through the
   `create-issue` skill.
 - The session never merges a pull request, in any way: no `scripts/merge.sh`,
@@ -37,11 +37,11 @@ and do not implement.
     create-issue / refine-issue   (skills, only when needed)
     plan-issue                    (agent, only for non-trivial issues)
     implement-issue               (agent)
-    scripts/loop-path.sh          (short -> ship, full -> review)
+    scripts/loop-path.sh          (short -> open-pr, full -> review)
     review-changes                (agent, full path)
     verify-findings               (agent, only on BLOCKING or IMPORTANT)
     implement-issue, fix mode     (agent, only if verify confirmed fixes)
-    ship                          (skill: prepare, publish, footer wait and reread; ends here)
+    open-pr                       (skill: prepare, publish, footer wait and reread; ends here)
 
 There is no owner approval at any stage; the person reviews the PR after
 the loop. The only stop is a BLOCKING open question in the issue: write it

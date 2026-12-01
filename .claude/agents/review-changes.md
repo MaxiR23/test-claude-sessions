@@ -119,7 +119,7 @@ if none.
 - Categories skipped and why.
 - Findings per severity, and whether it is ready for PR.
 - Next step: verify-findings if any BLOCKING or IMPORTANT; otherwise
-  the `ship` skill, with the minors listed as open in the PR body.
+  the `open-pr` skill, with the minors listed as open in the PR body.
 
 ## In the chat
 

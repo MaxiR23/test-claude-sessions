@@ -3,7 +3,7 @@ title: Revisión
 sidebar:
   order: 4
 description: Cómo se elige entre camino corto y completo, y cómo es la revisión.
-lastUpdated: 2026-11-30
+lastUpdated: 2026-12-01
 ---
 
 `scripts/loop-path.sh` imprime `short` o `full` según los archivos cambiados.
@@ -13,7 +13,7 @@ lastUpdated: 2026-11-30
 Imprime `short` solo cuando todos los archivos cambiados son `.md` y ninguno es `CLAUDE.md` ni está bajo `.claude/` o `.github/`. Cualquier otro caso es `full`. No hay camino parcial: decide el script, no el criterio de nadie.
 
 ```text frame="terminal" title="camino corto"
-implement-issue -> scripts/loop-path.sh -> ship
+implement-issue -> scripts/loop-path.sh -> open-pr
 ```
 
 ## Camino completo
