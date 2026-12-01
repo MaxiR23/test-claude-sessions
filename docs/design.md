@@ -244,7 +244,7 @@ chapter's position) at `--sl-text-4xl` in the accent heading font, the title,
 the description in the muted color, and the chapter's pages as links
 preceded by a `›` marker. The page list is generated at build time from
 the docs collection: every non-draft page under the folder except
-`introduccion`, ordered by `sidebar.order` like the sidebar, with the page
+`introduction`, ordered by `sidebar.order` like the sidebar, with the page
 `title` as text; adding, renaming or reordering a page updates it with no
 edit to the home. The home passes three chapters, in this order: `loop`
 (El loop), `local` (Local) and `cloud` (Cloud). The pages are those of the current page's locale, linked

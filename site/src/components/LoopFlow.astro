@@ -27,7 +27,7 @@ const stages = [
 			t('loopFlow.planIssue.line2'),
 			t('loopFlow.planIssue.line3'),
 		],
-		link: { text: t('loopFlow.link.plan'), href: '/loop/plan-e-implementacion/' },
+		link: { text: t('loopFlow.link.plan'), href: '/loop/plan-and-implementation/' },
 	},
 	{
 		name: 'implement-issue',
@@ -38,7 +38,7 @@ const stages = [
 			t('loopFlow.implementIssue.line2'),
 			t('loopFlow.implementIssue.line3'),
 		],
-		link: { text: t('loopFlow.link.plan'), href: '/loop/plan-e-implementacion/' },
+		link: { text: t('loopFlow.link.plan'), href: '/loop/plan-and-implementation/' },
 	},
 	{
 		name: 'loop-path.sh',
@@ -48,7 +48,7 @@ const stages = [
 			t('loopFlow.loopPath.line2'),
 			t('loopFlow.loopPath.line3'),
 		],
-		link: { text: t('loopFlow.link.review'), href: '/loop/revision/' },
+		link: { text: t('loopFlow.link.review'), href: '/loop/review/' },
 		branches: [
 			{ arrow: '→ ', text: t('loopFlow.loopPath.branchShort') },
 			{ arrow: '↓ ', text: t('loopFlow.loopPath.branchFull') },
@@ -62,7 +62,7 @@ const stages = [
 			t('loopFlow.reviewChanges.line2'),
 			t('loopFlow.reviewChanges.line3'),
 		],
-		link: { text: t('loopFlow.link.review'), href: '/loop/revision/' },
+		link: { text: t('loopFlow.link.review'), href: '/loop/review/' },
 		branches: [
 			{ arrow: '→ ', text: t('loopFlow.reviewChanges.branchClean') },
 			{ arrow: '↓ ', text: t('loopFlow.reviewChanges.branchFindings') },
@@ -75,7 +75,7 @@ const stages = [
 			t('loopFlow.verifyFindings.line1'),
 			t('loopFlow.verifyFindings.line2'),
 		],
-		link: { text: t('loopFlow.link.review'), href: '/loop/revision/' },
+		link: { text: t('loopFlow.link.review'), href: '/loop/review/' },
 	},
 	{
 		name: `implement-issue (${t('loopFlow.fixMode')})`,
@@ -84,14 +84,14 @@ const stages = [
 			t('loopFlow.fix.line1'),
 			t('loopFlow.fix.line2'),
 		],
-		link: { text: t('loopFlow.link.plan'), href: '/loop/plan-e-implementacion/' },
+		link: { text: t('loopFlow.link.plan'), href: '/loop/plan-and-implementation/' },
 	},
 	{
 		name: 'ship',
 		tag: t('loopFlow.tag.skill'),
 		steps: ['prepare', 'publish'],
 		lines: [t('loopFlow.ship.line1'), t('loopFlow.ship.line2')],
-		link: { text: t('loopFlow.link.publish'), href: '/loop/publicacion/' },
+		link: { text: t('loopFlow.link.publish'), href: '/loop/publishing/' },
 	},
 ];
 

@@ -6,7 +6,7 @@ sidebar:
 description: Cómo planifico y corro el loop en local, que es mi forma de trabajo principal.
 ---
 
-Local es mi forma de trabajo principal: la uso en casi todos mis proyectos profesionales. El loop es el mismo que describe el capítulo [El loop](/loop/introduccion/). Lo que cambia es que corre en mi computadora y lo voy supervisando.
+Local es mi forma de trabajo principal: la uso en casi todos mis proyectos profesionales. El loop es el mismo que describe el capítulo [El loop](/loop/introduction/). Lo que cambia es que corre en mi computadora y lo voy supervisando.
 
 ## Antes del loop: planificar
 

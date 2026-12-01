@@ -7,17 +7,17 @@ lastUpdated: 2026-11-30
 ---
 
 :::note
-Las sesiones en la nube son experimentales en mi forma de trabajo: las uso para pocas cosas, o para trabajo ya muy bien planificado, donde el loop puede correr solo de punta a punta. Mi forma principal es [local](/local/trabajo-en-local/).
+Las sesiones en la nube son experimentales en mi forma de trabajo: las uso para pocas cosas, o para trabajo ya muy bien planificado, donde el loop puede correr solo de punta a punta. Mi forma principal es [local](/local/working-locally/).
 :::
 
 Una sesión en la nube arranca desde un clon limpio del repo en una máquina virtual administrada por Anthropic. No hay configuración personal de git, ni tus variables locales, ni tu sesión de `gh`. Todo lo que la sesión necesita tiene que venir del entorno de nube o de archivos que estén commiteados en el repo.
 
 Este capítulo sigue el orden en que se arma la configuración:
 
-1. [Variables de entorno](/cloud/variables-de-entorno/): la identidad de git con la que se firman los commits.
-2. [Conexión con GitHub](/cloud/conexion-github/): cómo la cuenta de Claude llega a tus repos.
-3. [El proxy de GitHub](/cloud/proxy-github/): qué hace el proxy y qué límites impone.
-4. [Atribución](/cloud/atribucion/): cómo evitar que Claude Code firme commits y PRs.
+1. [Variables de entorno](/cloud/environment-variables/): la identidad de git con la que se firman los commits.
+2. [Conexión con GitHub](/cloud/github-connection/): cómo la cuenta de Claude llega a tus repos.
+3. [El proxy de GitHub](/cloud/github-proxy/): qué hace el proxy y qué límites impone.
+4. [Atribución](/cloud/attribution/): cómo evitar que Claude Code firme commits y PRs.
 
 :::caution
 Nunca imprimas, registres ni muestres el valor de una variable de entorno. Vale para tokens, para la identidad y para cualquier otra variable.

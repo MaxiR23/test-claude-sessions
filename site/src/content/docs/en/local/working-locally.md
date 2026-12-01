@@ -6,7 +6,7 @@ sidebar:
 description: How I plan and run the loop on my machine, which is my main way of working.
 ---
 
-Local is my main way of working: I use it in almost all my professional projects. The loop is the same one described in the chapter [The loop](/en/loop/introduccion/). What changes is that it runs on my machine and I supervise it as it goes.
+Local is my main way of working: I use it in almost all my professional projects. The loop is the same one described in the chapter [The loop](/en/loop/introduction/). What changes is that it runs on my machine and I supervise it as it goes.
 
 ## Before the loop: planning
 

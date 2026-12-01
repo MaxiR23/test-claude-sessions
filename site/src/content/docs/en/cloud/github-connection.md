@@ -25,7 +25,7 @@ Cloud sessions need GitHub to clone repos and push branches. There are two docum
 If you want Auto-fix, `/web-setup` is not enough: you need the Claude GitHub App on the repo.
 :::
 
-In Anthropic-hosted environments, with both methods the credentials stay encrypted on Anthropic's servers and never enter the session VM. GitHub operations go through the proxy that [The GitHub proxy](/en/cloud/proxy-github/) explains.
+In Anthropic-hosted environments, with both methods the credentials stay encrypted on Anthropic's servers and never enter the session VM. GitHub operations go through the proxy that [The GitHub proxy](/en/cloud/github-proxy/) explains.
 
 This repo is connected with `/web-setup`.
 
@@ -33,7 +33,7 @@ This repo is connected with `/web-setup`.
 With the `/web-setup` connection, label and assignee events show up in the PR timeline without the "with Claude" suffix that the Claude GitHub App adds to them.
 :::
 
-For why a personal `GH_TOKEN` is not used, see [Environment variables](/en/cloud/variables-de-entorno/).
+For why a personal `GH_TOKEN` is not used, see [Environment variables](/en/cloud/environment-variables/).
 
 ## Sources
 

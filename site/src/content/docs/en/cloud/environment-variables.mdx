@@ -57,11 +57,11 @@ GIT_COMMITTER_NAME=[TU NOMBRE]
 GIT_COMMITTER_EMAIL=[ID]+[USUARIO]@users.noreply.github.com
 ```
 
-Commit signing is turned off in the environment through `GIT_CONFIG_*` variables, and `scripts/ship.sh` refuses to commit with Anthropic's noreply identity. More detail in [Branch, commit and publishing](/en/loop/publicacion/).
+Commit signing is turned off in the environment through `GIT_CONFIG_*` variables, and `scripts/ship.sh` refuses to commit with Anthropic's noreply identity. More detail in [Branch, commit and publishing](/en/loop/publishing/).
 
 ## No personal `GH_TOKEN`
 
-This repo does not set a personal `GH_TOKEN` in the environment, and it does not need one: the account connection already gives the session access to GitHub through the proxy (see [Connecting to GitHub](/en/cloud/conexion-github/)). A personal token does not avoid the GraphQL 403 either, because the proxy applies it with any credential (see [The GitHub proxy](/en/cloud/proxy-github/)), and it would be visible to anyone who uses the environment; with the proxy, the credential stays out of the environment configuration and the session VM.
+This repo does not set a personal `GH_TOKEN` in the environment, and it does not need one: the account connection already gives the session access to GitHub through the proxy (see [Connecting to GitHub](/en/cloud/github-connection/)). A personal token does not avoid the GraphQL 403 either, because the proxy applies it with any credential (see [The GitHub proxy](/en/cloud/github-proxy/)), and it would be visible to anyone who uses the environment; with the proxy, the credential stays out of the environment configuration and the session VM.
 
 :::note[Observation]
 On 30 November 2026, with a personal `GH_TOKEN` in the environment, the attribution did not change: label events showed "with Claude" and the attribution footer was still added to PR and issue bodies.
