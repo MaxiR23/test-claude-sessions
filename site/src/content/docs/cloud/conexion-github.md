@@ -3,7 +3,7 @@ title: Conexión con GitHub
 sidebar:
   order: 3
 description: Los dos métodos para conectar una cuenta de Claude con GitHub y qué cambia en cada uno.
-lastUpdated: 2026-11-30
+lastUpdated: 2026-12-01
 ---
 
 Las sesiones en la nube necesitan GitHub para clonar repos y pushear ramas. Hay dos formas documentadas de conectar la cuenta de Claude.
@@ -18,7 +18,8 @@ Las sesiones en la nube necesitan GitHub para clonar repos y pushear ramas. Hay 
 - **`/web-setup` sincroniza el token local de `gh`.** Lee el token que imprime `gh auth token`, te pide confirmación y lo envía a Anthropic, donde se guarda cifrado junto con la cuenta de claude.ai. Si ya habías conectado GitHub desde el navegador, avisa que seguir reemplaza esa conexión.
 - **El alcance depende del método**, como en la tabla. Con la App, un repo privado solo se alcanza si la App está instalada en él. Con `/web-setup`, el alcance es lo que el token de `gh` pueda ver.
 - **La App es obligatoria para Auto-fix.** Auto-fix, donde Claude vigila un pull request y responde a fallas de CI y comentarios de revisión, requiere la Claude GitHub App instalada en el repo. Los hilos dentro de un proyecto también la necesitan en cada repo que clonan, sea cual sea el método.
-- **La conexión se administra desde la página de conectores.** Desconectar GitHub en claude.ai/customize/connectors borra las credenciales que usan las sesiones, vengan del navegador o de `/web-setup`. Las sesiones pierden el acceso hasta que conectes GitHub de nuevo.
+- **Si al token de `gh` le falta el scope `workflow`**, `/web-setup` avisa pero te deja seguir, y GitHub puede rechazar los pushes que cambian archivos de workflows de GitHub Actions. El scope se agrega con `gh auth refresh -s workflow` y volviendo a correr `/web-setup`.
+- **La conexión se administra desde la página de conectores.** Desconectar GitHub en claude.ai/customize/connectors borra las credenciales que usan las sesiones, vengan del navegador o de `/web-setup`. Las sesiones pierden el acceso hasta que conectes GitHub de nuevo. El token sigue siendo válido en GitHub: para invalidarlo, revocalo ahí, en la entrada del GitHub CLI bajo Settings > Applications > Authorized OAuth Apps. Si `gh` inició sesión por el navegador, revocarlo también cierra la sesión de `gh` en tus máquinas.
 
 :::caution
 Si querés Auto-fix, `/web-setup` no alcanza: necesitás la Claude GitHub App en el repo.

@@ -3,7 +3,7 @@ title: Issues
 sidebar:
   order: 2
 description: How to write an issue so the loop can work on it.
-lastUpdated: 2026-11-30
+lastUpdated: 2026-12-01
 ---
 
 Every change starts in an issue.
@@ -19,7 +19,7 @@ docs: write the setup and workflow guide
 
 The `create-issue` skill drafts it and creates it with `scripts/issue.sh`. The `refine-issue` skill fills in the missing sections of an existing issue. An issue that already has the three sections is not refined.
 
-Issues are created only with `scripts/issue.sh`, never with `gh issue create`, which uses GraphQL and the proxy blocks it. See [The GitHub proxy](/en/cloud/proxy-github/).
+Issues are created only with `scripts/issue.sh`, never with `gh issue create`: in a cloud session that command uses GraphQL and the proxy blocks it. See [The GitHub proxy](/en/cloud/proxy-github/).
 
 :::tip
 Freeze the scope: the scope is the issue body when the loop starts. What shows up midway is a new issue, not an expansion of the one that is running.

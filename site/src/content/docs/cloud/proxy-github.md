@@ -3,7 +3,7 @@ title: El proxy de GitHub
 sidebar:
   order: 4
 description: Cómo pasan las operaciones de GitHub por el proxy de las sesiones en la nube y qué límites tiene.
-lastUpdated: 2026-11-30
+lastUpdated: 2026-12-01
 ---
 
 En los entornos alojados por Anthropic, todas las operaciones de GitHub pasan por un proxy dedicado que mantiene las credenciales reales fuera de la VM. Aplica sin importar el nivel de acceso a la red del entorno.
@@ -14,6 +14,10 @@ El CLI `gh` viene preinstalado en las sesiones y lee `GH_TOKEN` solo, así que n
 
 :::caution
 `gh` funciona en ese caso, pero un script que lea la variable directamente obtiene el placeholder, no un token usable.
+:::
+
+:::caution
+La documentación oficial sugiere pedirle a la sesión que corra `echo $GH_TOKEN` para saber qué credencial usa. Este repo no lo hace: la regla es no imprimir nunca el valor de una variable de entorno.
 :::
 
 ## REST en lugar de GraphQL
