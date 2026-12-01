@@ -3,7 +3,7 @@ title: Environment variables
 sidebar:
   order: 2
 description: How to set the git identity of cloud sessions with environment variables.
-lastUpdated: 2026-11-30
+lastUpdated: 2026-12-01
 ---
 
 import { Steps } from '@astrojs/starlight/components';
@@ -36,7 +36,7 @@ This repo depends on one group of variables: the git identity.
 Git reads these variables before any `user.name` or `user.email`. A cloud session starts from a clean clone, with no personal git configuration, so without them the commits are not made in your name.
 
 :::note[Observation]
-Without these variables, the session's commits carried Anthropic's noreply identity. I saw this in this repo, and no official page describes it.
+Without these variables, the session's commits carry Anthropic's noreply identity. I saw this in this repo, and no official page describes it.
 :::
 
 Set all four with your name and your email. For the email, use the noreply address that GitHub offers for your account: it links commits to your account without exposing a personal address.

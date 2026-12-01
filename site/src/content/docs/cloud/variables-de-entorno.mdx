@@ -3,7 +3,7 @@ title: Variables de entorno
 sidebar:
   order: 2
 description: Cómo fijar la identidad de git de las sesiones en la nube con variables de entorno.
-lastUpdated: 2026-11-30
+lastUpdated: 2026-12-01
 ---
 
 import { Steps } from '@astrojs/starlight/components';
@@ -36,7 +36,7 @@ Este repo depende de un grupo de variables: la identidad de git.
 Git lee estas variables antes que cualquier `user.name` o `user.email`. Una sesión en la nube empieza desde un clon limpio, sin configuración personal de git, así que sin ellas los commits no quedan a tu nombre.
 
 :::note[Observación]
-Sin estas variables, los commits de la sesión quedaban con la identidad noreply de Anthropic. Eso lo vi en este repo, no lo describe ninguna página oficial.
+Sin estas variables, los commits de la sesión quedan con la identidad noreply de Anthropic. Eso lo vi en este repo, no lo describe ninguna página oficial.
 :::
 
 Poné las cuatro con tu nombre y tu email. Para el email usá la dirección noreply que GitHub ofrece para tu cuenta: vincula los commits a tu cuenta sin exponer una dirección personal.
