@@ -20,7 +20,7 @@ const sections = chapters.map((chapter, index) => ({
 	...chapter,
 	number: String(index + 1).padStart(2, '0'),
 	pages: docs
-		.filter((entry) => pathOf(entry).startsWith(`${base}/${chapter.dir}/`) && pathOf(entry) !== `${base}/${chapter.dir}/introduccion/`)
+		.filter((entry) => pathOf(entry).startsWith(`${base}/${chapter.dir}/`) && pathOf(entry) !== `${base}/${chapter.dir}/introduction/`)
 		.sort((a, b) => orderOf(a) - orderOf(b) || a.id.localeCompare(b.id, Astro.locals.starlightRoute.lang)),
 }));
 ---

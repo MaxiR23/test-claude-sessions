@@ -57,11 +57,11 @@ GIT_COMMITTER_NAME=[TU NOMBRE]
 GIT_COMMITTER_EMAIL=[ID]+[USUARIO]@users.noreply.github.com
 ```
 
-La firma de commits está desactivada en el entorno mediante variables `GIT_CONFIG_*`, y `scripts/ship.sh` se niega a commitear con la identidad noreply de Anthropic. Más detalle en [Rama, commit y publicación](/loop/publicacion/).
+La firma de commits está desactivada en el entorno mediante variables `GIT_CONFIG_*`, y `scripts/ship.sh` se niega a commitear con la identidad noreply de Anthropic. Más detalle en [Rama, commit y publicación](/loop/publishing/).
 
 ## Sin `GH_TOKEN` propio
 
-Este repo no fija un `GH_TOKEN` propio en el entorno, y no hace falta: la conexión de la cuenta ya le da a la sesión acceso a GitHub a través del proxy (ver [Conexión con GitHub](/cloud/conexion-github/)). Un token propio tampoco evita el 403 de GraphQL, porque el proxy lo aplica con cualquier credencial (ver [El proxy de GitHub](/cloud/proxy-github/)), y quedaría visible para cualquiera que use el entorno; con el proxy, la credencial queda fuera de la configuración del entorno y de la VM de la sesión.
+Este repo no fija un `GH_TOKEN` propio en el entorno, y no hace falta: la conexión de la cuenta ya le da a la sesión acceso a GitHub a través del proxy (ver [Conexión con GitHub](/cloud/github-connection/)). Un token propio tampoco evita el 403 de GraphQL, porque el proxy lo aplica con cualquier credencial (ver [El proxy de GitHub](/cloud/github-proxy/)), y quedaría visible para cualquiera que use el entorno; con el proxy, la credencial queda fuera de la configuración del entorno y de la VM de la sesión.
 
 :::note[Observación]
 El 30 de noviembre de 2026, con un `GH_TOKEN` personal en el entorno, la atribución no cambió: los eventos de etiquetas mostraron "with Claude" y el pie de atribución se agregó igual a los cuerpos de los PRs y de los issues.
