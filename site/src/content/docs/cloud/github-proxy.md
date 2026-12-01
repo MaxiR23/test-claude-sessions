@@ -24,7 +24,7 @@ La documentación oficial sugiere pedirle a la sesión que corra `echo $GH_TOKEN
 
 El proxy rechaza todos los pedidos al endpoint GraphQL de GitHub con un 403 que nombra la alternativa REST: `gh api repos/{owner}/{repo}/...`. Los subcomandos de `gh` que usan GraphQL, como `gh pr` y `gh issue`, reciben el mismo 403. La restricción vale para todos los pedidos que pasan por el proxy, con cualquier credencial, así que un `GH_TOKEN` en el entorno recibe el mismo 403.
 
-Por eso `scripts/ship.sh`, `scripts/issue.sh` y `scripts/merge.sh` leen por REST. Para crear o actualizar el PR, `scripts/ship.sh` intenta primero `gh pr create` o `gh pr edit` y, cuando fallan, recurre a la API REST. Como el proxy los rechaza con ese 403, en una sesión en la nube siempre termina por REST.
+Por eso `scripts/open-pr.sh`, `scripts/issue.sh` y `scripts/merge.sh` leen por REST. Para crear o actualizar el PR, `scripts/open-pr.sh` intenta primero `gh pr create` o `gh pr edit` y, cuando fallan, recurre a la API REST. Como el proxy los rechaza con ese 403, en una sesión en la nube siempre termina por REST.
 
 :::tip
 Para leer un issue sin GraphQL, usá la forma REST:
@@ -44,7 +44,7 @@ El 30 de noviembre de 2026, las herramientas de GitHub integradas de la sesión 
 - **Alcance por repo.** Los pedidos a la API de GitHub llegan solo a los repos adjuntos a la sesión. Cualquier otro repo recibe un 403.
 
 :::note[Observación]
-A la sesión se le indica pushear a una rama `claude/...`, pero `scripts/ship.sh` pushea la rama `type/short-description` que creó. El push funcionó igual.
+A la sesión se le indica pushear a una rama `claude/...`, pero `scripts/open-pr.sh` pushea la rama `type/short-description` que creó. El push funcionó igual.
 :::
 
 :::note[Observación]

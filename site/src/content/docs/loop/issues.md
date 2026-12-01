@@ -10,7 +10,7 @@ Todo cambio empieza en un issue.
 
 - **Título**: `type: descripción corta`, en minúsculas, una línea, sin punto final. `scripts/issue.sh` lo arma desde el tipo y la descripción.
 - **Tipos permitidos**: `feat`, `fix`, `docs`, `chore`, `refactor`, `test`, `style`, `perf`, `ci`, `build`.
-- **Etiqueta**: exactamente una, igual al tipo. `scripts/ship.sh` toma el tipo de la rama desde la etiqueta y el mensaje de commit desde el título.
+- **Etiqueta**: exactamente una, igual al tipo. `scripts/open-pr.sh` toma el tipo de la rama desde la etiqueta y el mensaje de commit desde el título.
 - **Cuerpo**: `## Scope`, `## Out of scope`, `## Acceptance criteria` (como casillas) y `## Open questions` solo si las hay, cada una marcada BLOCKING o DEFERRABLE.
 
 ```text title="título de ejemplo"

@@ -10,7 +10,7 @@ Every change starts in an issue.
 
 - **Title**: `type: short description`, lowercase, one line, no trailing period. `scripts/issue.sh` builds it from the type and the description.
 - **Allowed types**: `feat`, `fix`, `docs`, `chore`, `refactor`, `test`, `style`, `perf`, `ci`, `build`.
-- **Label**: exactly one, equal to the type. `scripts/ship.sh` takes the branch type from the label and the commit message from the title.
+- **Label**: exactly one, equal to the type. `scripts/open-pr.sh` takes the branch type from the label and the commit message from the title.
 - **Body**: `## Scope`, `## Out of scope`, `## Acceptance criteria` (as checkboxes) and `## Open questions` only if there are any, each one marked BLOCKING or DEFERRABLE.
 
 ```text title="example title"

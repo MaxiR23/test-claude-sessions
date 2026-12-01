@@ -2,7 +2,7 @@
 name: create-issue
 description: >-
   Drafts and creates a new GitHub issue for this repo with scripts/issue.sh,
-  with one type label and a Conventional Commits title, so ship.sh can take
+  with one type label and a Conventional Commits title, so open-pr.sh can take
   the branch type from the label and the commit message from the title.
   Use when asked to "create an issue", "open an issue for", "file an issue",
   or when work comes up mid-loop that is outside the frozen scope.
@@ -11,7 +11,7 @@ description: >-
 # Create issue
 
 The loop starts from an issue whose body is its frozen scope.
-`scripts/ship.sh` takes the branch type from the issue's label and the
+`scripts/open-pr.sh` takes the branch type from the issue's label and the
 commit message from its title. This skill produces an issue that satisfies
 both from the start.
 

@@ -46,7 +46,7 @@ validate_description() {
   [[ "$description" != *. ]] || die "description must not end with a period: '$description'"
 }
 
-# Same checks as validate_body in scripts/ship.sh, without the "Closes #" line.
+# Same checks as validate_body in scripts/open-pr.sh, without the "Closes #" line.
 validate_body() {
   local body="$1"
   [[ -f "$body" ]] || die "body file not found: $body"

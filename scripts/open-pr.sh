@@ -42,16 +42,16 @@ readonly LOOP_DIR=".claude/loop"
 readonly REPO_API="repos/{owner}/{repo}"
 
 die() {
-  printf 'ship: %s\n' "$*" >&2
+  printf 'open-pr: %s\n' "$*" >&2
   exit 1
 }
 
 info() {
-  printf 'ship: %s\n' "$*"
+  printf 'open-pr: %s\n' "$*"
 }
 
 usage() {
-  die "usage: scripts/ship.sh prepare <issue> [path ...] | scripts/ship.sh publish <issue>"
+  die "usage: scripts/open-pr.sh prepare <issue> [path ...] | scripts/open-pr.sh publish <issue>"
 }
 
 require_issue_number() {
@@ -116,7 +116,7 @@ check_identities() {
 # Stages the given paths, skipping those whose deletion is already staged.
 stage_paths() {
   local deleted path
-  deleted="$(git diff --cached --name-only --diff-filter=D)"
+  deleted="$(git diff --cached --name-only --no-renames --diff-filter=D)"
   for path in "$@"; do
     if grep -qxF -- "$path" <<<"$deleted"; then
       info "skipping $path: its deletion is already staged"
@@ -304,7 +304,7 @@ cmd_prepare() {
   printf '\ngit log --oneline origin/%s..HEAD\n' "$BASE"
   git log --oneline "origin/$BASE..HEAD"
   printf '\n'
-  info "write $LOOP_DIR/pr-$issue.body.md (first line: Closes #$issue), then run: scripts/ship.sh publish $issue"
+  info "write $LOOP_DIR/pr-$issue.body.md (first line: Closes #$issue), then run: scripts/open-pr.sh publish $issue"
 }
 
 validate_body() {

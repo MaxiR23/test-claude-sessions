@@ -7,7 +7,7 @@ const stages = [
 	{ name: 'loop-path.sh', description: t('loopTerminal.loopPath') },
 	{ name: 'review-changes', description: t('loopTerminal.reviewChanges') },
 	{ name: 'verify-findings', description: t('loopTerminal.verifyFindings') },
-	{ name: 'ship', description: t('loopTerminal.ship') },
+	{ name: 'open-pr', description: t('loopTerminal.openPr') },
 ];
 const column = Math.max(...stages.map(({ name }) => name.length)) + 2;
 ---

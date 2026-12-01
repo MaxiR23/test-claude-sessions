@@ -1,6 +1,6 @@
 ---
 name: implement-issue
-description: Implements changes in this repository from a plan in .claude/loop/ (with its addenda), from the "What to fix" list of a verify-findings report plus the minors the owner decided, or straight from the issue text when the issue needs no plan. Reads the plan, not the sources the plan already cites. Runs the gate declared in CLAUDE.md once at the end, at most three attempts. Never commits: scripts/ship.sh does that. Hands back with the diff stat and what is left to check by eye. Use after plan-issue, after verify-findings (fix mode), or directly for an issue that needs no plan.
+description: Implements changes in this repository from a plan in .claude/loop/ (with its addenda), from the "What to fix" list of a verify-findings report plus the minors the owner decided, or straight from the issue text when the issue needs no plan. Reads the plan, not the sources the plan already cites. Runs the gate declared in CLAUDE.md once at the end, at most three attempts. Never commits: scripts/open-pr.sh does that. Hands back with the diff stat and what is left to check by eye. Use after plan-issue, after verify-findings (fix mode), or directly for an issue that needs no plan.
 tools: Read, Write, Edit, Grep, Glob, Bash
 model: sonnet
 ---
@@ -67,7 +67,7 @@ back to the owner with the output.
 ## Restrictions
 
 - Do NOT commit, push, create branches or open pull requests.
-  `scripts/ship.sh` handles that, per `CLAUDE.md`.
+  `scripts/open-pr.sh` handles that, per `CLAUDE.md`.
 - Do NOT start a dev server or open a browser. What can only be judged
   by eye goes under "What is left to check by eye".
 - Do NOT modify `CLAUDE.md`, `.claude/`, `.github/`, `scripts/` or any
@@ -100,6 +100,6 @@ layout on mobile, navigation feel. Do not mark as verified what you did
 not try.
 
 ## Next step
-Run `scripts/loop-path.sh`: `short` goes to the `ship` skill, `full` goes
-to `review-changes`. In fix mode, the next step is always the `ship`
+Run `scripts/loop-path.sh`: `short` goes to the `open-pr` skill, `full` goes
+to `review-changes`. In fix mode, the next step is always the `open-pr`
 skill: there is no second review.
