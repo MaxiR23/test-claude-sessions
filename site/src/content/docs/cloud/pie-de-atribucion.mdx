@@ -11,7 +11,7 @@ import { Steps } from '@astrojs/starlight/components';
 El proxy de GitHub de la sesión en la nube agrega un pie de atribución a los cuerpos de issues y PRs, al crearlos y en cada escritura con `gh api`, tanto con la credencial del proxy como con un token personal. Ese pie no figura en la documentación oficial y ningún ajuste lo desactiva: ver [Atribución](/cloud/atribucion/).
 
 :::note[Observación]
-El 30 de noviembre de 2026, las herramientas de GitHub integradas de la sesión, la única forma de quitar el pie desde la sesión, fueron retiradas con el mensaje "The built-in GitHub MCP server has been retired for this organization".
+El 30 de noviembre de 2026, las herramientas de GitHub integradas de la sesión fueron retiradas con el mensaje "The built-in GitHub MCP server has been retired for this organization". Desde la sesión no hay forma de quitar el pie: lo quita GitHub.
 :::
 
 ## Cómo lo quita GitHub
@@ -45,6 +45,6 @@ No edites el cuerpo para quitar el pie: cada escritura con `gh api` lo vuelve a 
 
 ## Fuentes
 
-- [Settings reference](https://code.claude.com/docs/en/settings-reference)
+- [All settings](https://code.claude.com/docs/en/settings-reference)
 - [Configure cloud environments](https://code.claude.com/docs/en/cloud-environments)
 - [GITHUB_TOKEN](https://docs.github.com/en/actions/concepts/security/github_token)

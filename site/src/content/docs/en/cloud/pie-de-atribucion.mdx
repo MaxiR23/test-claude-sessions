@@ -11,7 +11,7 @@ import { Steps } from '@astrojs/starlight/components';
 The GitHub proxy of the cloud session adds an attribution footer to issue and PR bodies, on creation and on every write with `gh api`, both with the proxy credential and with a personal token. That footer is not in the official documentation and no setting turns it off: see [Attribution](/en/cloud/atribucion/).
 
 :::note[Observation]
-On 30 November 2026, the session's built-in GitHub tools, the only way to remove the footer from the session, were retired with the message "The built-in GitHub MCP server has been retired for this organization".
+On 30 November 2026, the session's built-in GitHub tools were retired with the message "The built-in GitHub MCP server has been retired for this organization". There is no way to remove the footer from the session: GitHub removes it.
 :::
 
 ## How GitHub removes it
@@ -45,6 +45,6 @@ Do not edit the body to remove the footer: every write with `gh api` adds it aga
 
 ## Sources
 
-- [Settings reference](https://code.claude.com/docs/en/settings-reference)
+- [All settings](https://code.claude.com/docs/en/settings-reference)
 - [Configure cloud environments](https://code.claude.com/docs/en/cloud-environments)
 - [GITHUB_TOKEN](https://docs.github.com/en/actions/concepts/security/github_token)

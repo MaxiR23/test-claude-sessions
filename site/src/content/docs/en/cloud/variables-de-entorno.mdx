@@ -8,7 +8,7 @@ lastUpdated: 2026-11-30
 
 import { Steps } from '@astrojs/starlight/components';
 
-A cloud environment is the saved configuration a session runs in. It controls network access, environment variables and setup scripts. The variables use `.env` format, one `KEY=value` pair per line, and the session reads them as ordinary environment variables that any command can read.
+A cloud environment is the saved configuration a session runs in. It controls network access, environment variables and setup scripts. The variables use `.env` format, one `KEY=value` pair per line, and the session reads them as ordinary environment variables that any command Claude runs can read, except `OTEL_*` variables, which Claude Code uses for its own telemetry and does not pass to the commands.
 
 :::caution
 Anyone who uses the environment can read the values. Do not put anything there that other users of the environment should not see.
@@ -36,16 +36,16 @@ This repo depends on one group of variables: the git identity.
 Git reads these variables before any `user.name` or `user.email`. A cloud session starts from a clean clone, with no personal git configuration, so without them the commits are not made in your name.
 
 :::note[Observation]
-Before the variables were set, the session's commits carried Anthropic's noreply identity. I saw this in this repo, and no official page describes it.
+Without these variables, the session's commits carried Anthropic's noreply identity. I saw this in this repo, and no official page describes it.
 :::
 
 Set all four with your name and your email. For the email, use the noreply address that GitHub offers for your account: it links commits to your account without exposing a personal address.
 
 <Steps>
 
-1. Open the cloud environment and find the environment variables box.
+1. Open the environment for editing from the environment selector at claude.ai/code and select the **Environment variables** row.
 2. Add the four lines, with your details in place of the placeholders.
-3. Save the environment.
+3. Save the environment with **Save changes**.
 4. Start a new session so it reads the values.
 
 </Steps>
@@ -59,19 +59,16 @@ GIT_COMMITTER_EMAIL=[ID]+[USUARIO]@users.noreply.github.com
 
 Commit signing is turned off in the environment through `GIT_CONFIG_*` variables, and `scripts/ship.sh` refuses to commit with Anthropic's noreply identity. More detail in [Branch, commit and publishing](/en/loop/publicacion/).
 
-## `GH_TOKEN` is not recommended
+## No personal `GH_TOKEN`
 
-An earlier version of this guide recommended setting a personal `GH_TOKEN` in the environment so that GitHub actions were attributed to its owner. That recommendation was withdrawn. GitHub access is built with the account connection: see [Connecting to GitHub](/en/cloud/conexion-github/).
+This repo does not set a personal `GH_TOKEN` in the environment, and it does not need one: the account connection already gives the session access to GitHub through the proxy (see [Connecting to GitHub](/en/cloud/conexion-github/)). A personal token does not avoid the GraphQL 403 either, because the proxy applies it with any credential (see [The GitHub proxy](/en/cloud/proxy-github/)), and it would be visible to anyone who uses the environment; with the proxy, the credential stays out of the environment configuration and the session VM.
 
 :::note[Observation]
-With a personal `GH_TOKEN` in the environment, label events still showed "with Claude" and the attribution footer kept being added to PR and issue bodies (tested again on 30 November 2026). Setting it did not change the attribution.
-:::
-
-:::caution
-If you ever set a token as an environment variable, it is visible to anyone who uses the environment. Never commit it, paste it into an issue, a PR or a document, or print it from a session.
+On 30 November 2026, with a personal `GH_TOKEN` in the environment, the attribution did not change: label events showed "with Claude" and the attribution footer was still added to PR and issue bodies.
 :::
 
 ## Sources
 
 - [Configure cloud environments](https://code.claude.com/docs/en/cloud-environments)
-- [Setting your commit email address](https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-email-preferences/setting-your-commit-email-address)
+- [Setting your commit email address](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address)
+- [Email addresses reference](https://docs.github.com/en/account-and-profile/reference/email-addresses-reference)

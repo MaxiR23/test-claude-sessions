@@ -24,16 +24,12 @@ Las sesiones en la nube necesitan GitHub para clonar repos y pushear ramas. Hay 
 Si querés Auto-fix, `/web-setup` no alcanza: necesitás la Claude GitHub App en el repo.
 :::
 
-En los dos métodos las credenciales quedan cifradas en los servidores de Anthropic y nunca entran a la VM de la sesión. Las operaciones de GitHub pasan por el proxy que explica [El proxy de GitHub](/cloud/proxy-github/).
+En los entornos alojados por Anthropic, con los dos métodos las credenciales quedan cifradas en los servidores de Anthropic y nunca entran a la VM de la sesión. Las operaciones de GitHub pasan por el proxy que explica [El proxy de GitHub](/cloud/proxy-github/).
 
 Este repo se conecta con `/web-setup`.
 
 :::note[Observación]
-Con la Claude GitHub App, los eventos de etiquetas y de asignado aparecían en el timeline del PR con el sufijo "with Claude".
-:::
-
-:::note[Observación]
-Después de conectar GitHub con `/web-setup` en lugar de la App, esos mismos eventos aparecieron sin el sufijo "with Claude".
+Con la conexión por `/web-setup`, los eventos de etiquetas y de asignado aparecen en el timeline del PR sin el sufijo "with Claude" que les agrega la Claude GitHub App.
 :::
 
 Sobre por qué no se usa un `GH_TOKEN` propio, mirá [Variables de entorno](/cloud/variables-de-entorno/).
