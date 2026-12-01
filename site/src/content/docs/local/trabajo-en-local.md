@@ -3,10 +3,10 @@ title: Trabajo en local
 lastUpdated: 2026-11-30
 sidebar:
   order: 1
-description: Cómo planifico y corro el loop en mi máquina, que es mi forma de trabajo principal.
+description: Cómo planifico y corro el loop en local, que es mi forma de trabajo principal.
 ---
 
-Local es mi forma de trabajo principal: la uso en casi todos mis proyectos profesionales. El loop es el mismo que describe el capítulo [El loop](/loop/introduccion/). Lo que cambia es que corre en mi máquina y lo voy supervisando.
+Local es mi forma de trabajo principal: la uso en casi todos mis proyectos profesionales. El loop es el mismo que describe el capítulo [El loop](/loop/introduccion/). Lo que cambia es que corre en mi computadora y lo voy supervisando.
 
 ## Antes del loop: planificar
 
@@ -33,7 +33,7 @@ No edito código a mano: si hay que corregir algo, se lo pido al agente.
 | :- | :- | :- |
 | **Cuándo lo uso** | Casi todos los proyectos profesionales | Pocas cosas, o trabajo ya muy bien planificado |
 | **Supervisión** | Apruebo las etapas a medida que avanzan | El loop corre solo de punta a punta |
-| **GitHub** | Directo desde mi máquina, con mi identidad de git | A través del proxy de la sesión |
+| **GitHub** | Directo desde mi computadora, con mi identidad de git | A través del proxy de la sesión |
 | **Pie de atribución** | No aparece | Lo agrega el proxy y lo borra un workflow |
 
 ## Cuando el loop frena
