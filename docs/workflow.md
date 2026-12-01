@@ -89,8 +89,7 @@ After every issue `create`, every body write by `refine-issue` and every
    minutes. The wait goes inside a loop: a standalone `sleep` is blocked in
    cloud sessions.
 2. A body has no footer when `bash scripts/strip-footer.sh` returns it
-   unchanged (the file is not executable, so run it through `bash`). Stop
-   rereading at the first body that passes.
+   unchanged. Stop rereading at the first body that passes.
 3. If the footer is still there after 2 minutes, the loop does not stop: it
    continues and the final report says so, with the issue or PR number.
 4. For a PR, report the URL and the last 3 lines of the reread body.
