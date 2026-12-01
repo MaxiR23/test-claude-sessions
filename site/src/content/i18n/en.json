@@ -43,7 +43,7 @@
 	"loopFlow.fix.line2": "Minor findings stay noted in the PR for the review.",
 	"loopFlow.ship.line1": "`prepare`: creates the branch and commits.",
 	"loopFlow.ship.line2": "`publish`: pushes and opens the PR.",
-	"loopTerminal.title": "cloud session",
+	"loopTerminal.title": "agent loop",
 	"loopTerminal.planIssue": "builds the plan",
 	"loopTerminal.implementIssue": "writes the code and runs the build",
 	"loopTerminal.loopPath": "there is code: goes to review",
