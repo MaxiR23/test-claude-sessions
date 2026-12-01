@@ -43,7 +43,7 @@
 	"loopFlow.fix.line2": "Los hallazgos menores quedan anotados en el PR para la revisión.",
 	"loopFlow.ship.line1": "`prepare`: crea la rama y commitea.",
 	"loopFlow.ship.line2": "`publish`: pushea y abre el PR.",
-	"loopTerminal.title": "sesión en la nube",
+	"loopTerminal.title": "loop de agentes",
 	"loopTerminal.planIssue": "arma el plan",
 	"loopTerminal.implementIssue": "escribe el código y corre el build",
 	"loopTerminal.loopPath": "hay código: va a revisión",

@@ -355,7 +355,7 @@ commands: use the terminal block.
 `site/src/components/LoopTerminal.astro`, imported in `index.mdx` and
 placed as `<LoopTerminal />`. A terminal frame like the terminal block
 (surface body, border, title bar with three muted `--size-dot` dots and
-the centered title `sesión en la nube` / `cloud session`) that shows one
+the centered title `loop de agentes` / `agent loop`) that shows one
 loop run for issue #24. The run has three phases. Typing: after
 `--duration-run-start` the command is typed at `--duration-type` per
 character, with the `_` cursor blinking over `--duration-blink`. Stages: they
