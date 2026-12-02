@@ -3,11 +3,11 @@ title: Introducción
 sidebar:
   order: 1
 description: Qué hay que preparar para que una sesión de Claude Code en la nube trabaje bien en este repo.
-lastUpdated: 2026-11-30
+lastUpdated: 2026-12-02
 ---
 
 :::note
-Las sesiones en la nube son experimentales en mi forma de trabajo: las uso para pocas cosas, o para trabajo ya muy bien planificado, donde el loop puede correr solo de punta a punta. Mi forma principal es [local](/local/working-locally/).
+Las sesiones en la nube son experimentales en mi forma de trabajo: las uso para pocas cosas, o para trabajo ya muy bien planificado, donde el loop puede correr sin frenar hasta el pull request, que reviso antes de mergear. Mi forma principal es [local](/local/working-locally/).
 :::
 
 Una sesión en la nube arranca desde un clon limpio del repo en una máquina virtual administrada por Anthropic. No hay configuración personal de git, ni tus variables locales, ni tu sesión de `gh`. Todo lo que la sesión necesita tiene que venir del entorno de nube o de archivos que estén commiteados en el repo.

@@ -3,11 +3,11 @@ title: Introduction
 sidebar:
   order: 1
 description: What to prepare so a Claude Code cloud session works well in this repo.
-lastUpdated: 2026-11-30
+lastUpdated: 2026-12-02
 ---
 
 :::note
-Cloud sessions are experimental in my way of working: I use them for a few things, or for work that is already very well planned, where the loop can run on its own from end to end. My main way is [local](/en/local/working-locally/).
+Cloud sessions are experimental in my way of working: I use them for a few things, or for work that is already very well planned, where the loop can run without stopping up to the pull request, which I review before merging. My main way is [local](/en/local/working-locally/).
 :::
 
 A cloud session starts from a clean clone of the repo on a virtual machine managed by Anthropic. There is no personal git configuration, no local variables, and no `gh` session of yours. Everything the session needs has to come from the cloud environment or from files committed to the repo.

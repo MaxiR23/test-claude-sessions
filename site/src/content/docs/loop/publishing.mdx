@@ -3,7 +3,7 @@ title: Rama, commit y publicación
 sidebar:
   order: 5
 description: Cómo la skill open-pr crea la rama, commitea y publica el PR.
-lastUpdated: 2026-12-01
+lastUpdated: 2026-12-02
 ---
 
 import { Steps } from '@astrojs/starlight/components';
@@ -33,7 +33,7 @@ No se crea a mano. `scripts/open-pr.sh prepare` la crea desde un `main` actualiz
 
 </Steps>
 
-No hay paso de espera entre `prepare` y `publish`.
+`publish` corre enseguida después de `prepare`. Publicar no es mergear: abre el pull request, que es donde se revisa el cambio antes de que llegue a `main`.
 
 ```text frame="terminal" title="publicar el issue N"
 scripts/open-pr.sh prepare [N] [paths]

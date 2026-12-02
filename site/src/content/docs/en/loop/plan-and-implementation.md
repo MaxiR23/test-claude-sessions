@@ -3,18 +3,18 @@ title: Plan and implementation
 sidebar:
   order: 3
 description: When there is a plan, how it is implemented and what the gate is.
-lastUpdated: 2026-11-30
+lastUpdated: 2026-12-02
 ---
 
 ## When there is a plan
 
 `plan-issue` runs for issues that add or change behavior, a page, a component or the structure of the site. A typo, a documentation-only tweak or a configuration change goes straight to `implement-issue`, and the issue's scope and acceptance criteria act as the plan.
 
-The plan is in force as written: there is no confirmation step.
+The loop does not stop to wait for the plan to be approved. The thinking and verifying is done earlier, when the issue is defined; the plan only turns it into steps, and what gets reviewed is the result, in the pull request. [Before the loop: planning](/en/local/working-locally/#before-the-loop-planning).
 
 ## Implement
 
-`implement-issue` reads the plan, not the sources the plan cites, and returns the diff stat when it finishes.
+`implement-issue` works from the plan and does not reread the sources the plan cites, because `plan-issue` already verified them and quoted what is needed. If the plan is wrong or cannot be followed, it stops and asks instead of deviating. When it finishes it returns the diff stat.
 
 ## Verify locally: the gate
 
