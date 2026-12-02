@@ -3,7 +3,7 @@ title: Branch, commit and publishing
 sidebar:
   order: 5
 description: How the open-pr skill creates the branch, commits and publishes the PR.
-lastUpdated: 2026-12-01
+lastUpdated: 2026-12-02
 ---
 
 import { Steps } from '@astrojs/starlight/components';
@@ -33,7 +33,7 @@ It is not created by hand. `scripts/open-pr.sh prepare` creates it from an up-to
 
 </Steps>
 
-There is no waiting step between `prepare` and `publish`.
+`publish` runs right after `prepare`. Publishing is not merging: it opens the pull request, which is where the change is reviewed before it reaches `main`.
 
 ```text frame="terminal" title="publish issue N"
 scripts/open-pr.sh prepare [N] [paths]

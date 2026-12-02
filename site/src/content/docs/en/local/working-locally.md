@@ -1,6 +1,6 @@
 ---
 title: Working locally
-lastUpdated: 2026-11-30
+lastUpdated: 2026-12-02
 sidebar:
   order: 1
 description: How I plan and run the loop on my machine, which is my main way of working.
@@ -32,7 +32,7 @@ I do not edit code by hand: if something needs fixing, I ask the agent.
 | | Local | Cloud |
 | :- | :- | :- |
 | **When I use it** | Almost all professional projects | A few things, or work that is already very well planned |
-| **Supervision** | I approve the stages as they progress | The loop runs on its own from end to end |
+| **Supervision** | I approve the stages as they progress | The loop runs without stopping up to the pull request, which I review before merging |
 | **GitHub** | Directly from my machine, with my git identity | Through the session proxy |
 | **Attribution footer** | Does not appear | The proxy adds it and a workflow removes it |
 

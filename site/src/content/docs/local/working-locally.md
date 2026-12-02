@@ -1,6 +1,6 @@
 ---
 title: Trabajo en local
-lastUpdated: 2026-11-30
+lastUpdated: 2026-12-02
 sidebar:
   order: 1
 description: Cómo planifico y corro el loop en local, que es mi forma de trabajo principal.
@@ -32,7 +32,7 @@ No edito código a mano: si hay que corregir algo, se lo pido al agente.
 | | Local | Cloud |
 | :- | :- | :- |
 | **Cuándo lo uso** | Casi todos los proyectos profesionales | Pocas cosas, o trabajo ya muy bien planificado |
-| **Supervisión** | Apruebo las etapas a medida que avanzan | El loop corre solo de punta a punta |
+| **Supervisión** | Apruebo las etapas a medida que avanzan | El loop corre sin frenar hasta el pull request, que reviso antes de mergear |
 | **GitHub** | Directo desde mi computadora, con mi identidad de git | A través del proxy de la sesión |
 | **Pie de atribución** | No aparece | Lo agrega el proxy y lo borra un workflow |
 
